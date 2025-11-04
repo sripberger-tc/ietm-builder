@@ -1,7 +1,9 @@
 import {readFile} from "node:fs/promises";
 import {resolve as resolvePath} from "node:path";
 
+import Handlebars from "handlebars";
 import JSON5 from "json5";
+
 
 interface IetmData {
 	title: string;
@@ -47,6 +49,15 @@ describe("IETM Builder", () => {
 	it("builds the sample ietm", async() => {
 		const ietmPath = resolvePath(import.meta.dirname, "test-utils/sample-ietm");
 
+		const figurePartialPath = resolvePath(ietmPath, "helper-templates/figure.hbs");
+		const figurePartialStr = await readFile(figurePartialPath, "utf-8");
+		const WpHandlebars = Handlebars.create();
+		const figureTemplate = WpHandlebars.compile(figurePartialStr);
+		WpHandlebars.registerHelper("figure", function(this: WorkPackageData, id: string) {
+			const figure = this.figures?.find(f => f.id === id);
+			return figureTemplate(figure);
+		});
+
 		const ietmDataPath = resolvePath(ietmPath, "ietm.json5");
 		const ietmDataStr = await readFile(ietmDataPath, "utf-8");
 		const ietmData = JSON5.parse(ietmDataStr) as IetmData;
@@ -62,7 +73,17 @@ describe("IETM Builder", () => {
 				const workPackageDataPath = resolvePath(manualPath, `${workPackageName}.json5`);
 				const workPackageDataStr = await readFile(workPackageDataPath, "utf-8");
 				const workPackageData = JSON5.parse(workPackageDataStr) as WorkPackageData;
-				console.log(workPackageData);
+
+				const workPackagePath = resolvePath(manualPath, `${workPackageName}.hbs`);
+				const workPackageStr = await readFile(workPackagePath, "utf-8");
+				const workPackageTemplate = WpHandlebars.compile(workPackageStr);
+				const workPackageHtml = workPackageTemplate({
+					ietm: ietmData,
+					manual: manualData,
+					...workPackageData
+				});
+
+				console.log(workPackageHtml);
 			}
 		}
 	});
