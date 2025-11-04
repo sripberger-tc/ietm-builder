@@ -1,0 +1,16 @@
+{
+	title: "IS2J-F110-CD-1",
+	productCode: "IS2J-F110-CD-1",
+	version: 55,
+	revision: "55A",
+	date: "25 JUL 2025",
+	manualGroups: [
+		{
+			title: "DMM",
+			hideContentsTitle: true,
+			manualNames: [
+				"2J-F110-3-1",
+			],
+		},
+	],
+}

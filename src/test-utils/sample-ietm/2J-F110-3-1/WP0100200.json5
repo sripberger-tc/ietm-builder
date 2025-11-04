@@ -1,0 +1,129 @@
+{
+	label: "WP 002 00",
+	title: "Introduction",
+	paragraphs: [
+		{
+			id: "001",
+			label: "1",
+			title: "Introduction",
+		},
+		{
+			id: "002",
+			label: "2",
+			title: "General",
+		},
+		{
+			id: "003",
+			label: "3",
+			title: "Purpose and Scope",
+		},
+		{
+			id: "004",
+			label: "4",
+			title: "Manual Set Arrangement",
+		},
+		{
+			id: "005",
+			label: "5",
+			title: "Manual References",
+		},
+		{
+			id: "006",
+			label: "6",
+			title: "Clearances and Limits",
+		},
+		{
+			id: "007",
+			label: "7",
+			title: "Replacement of Parts",
+		},
+		{
+			id: "008",
+			label: "8",
+			title: "Fuel Wetted Components",
+		},
+		{
+			id: "009",
+			label: "9",
+			title: "Warnings, Cautions, and Notes",
+		},
+		{
+			id: "010",
+			label: "10",
+			title: "Change Color-Coding",
+		},
+		{
+			id: "011",
+			label: "11",
+			title: "Significant Changes",
+		},
+		{
+			id: "012",
+			label: "12",
+			title: "Time Compliance Technical Orders",
+		},
+		{
+			id: "013",
+			label: "13",
+			title: "Safety",
+		},
+		{
+			id: "014",
+			label: "14",
+			title: "Environmental Requirements",
+		},
+		{
+			id: "015",
+			label: "15",
+			title: "Engine Orientation",
+		},
+		{
+			id: "016",
+			label: "16",
+			title: "Location of Engine Identification Plate",
+		},
+		{
+			id: "017",
+			label: "17",
+			title: "IETM Change Recommendation Process",
+		},
+		{
+			id: "018",
+			label: "18",
+			title: "Use Limits for Standard Inspection Tools",
+		},
+		{
+			id: "019",
+			label: "19",
+			title: "Use of Geometric Symbols, Datums, and Feature Control Symbols",
+		},
+		{
+			id: "020",
+			label: "20",
+			title: "Locating Datums",
+		},
+		{
+			id: "021",
+			label: "21",
+			title: "Definitions of Geometric Tolerancing",
+		},
+	],
+	figures: [
+		{
+			id: "F001",
+			label: "Figure 1",
+			title: "Use of Geometric Symbols, Datums, and Feature Control Symbols",
+			sheets: [
+				"1110851.gif",
+			]
+		},
+		{
+			id: "F002",
+			label: "Figure 2",
+			title: "Geometric Characteristic Symbols",
+			sheets: [
+				"1110852.gif",
+			]
+		},
+	],
+}
