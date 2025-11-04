@@ -1,8 +1,8 @@
 import {readFile} from "node:fs/promises";
 import {resolve as resolvePath} from "node:path";
 
-import Handlebars from "handlebars";
-import JSON5 from "json5";
+import handlebars from "handlebars";
+import json5 from "json5";
 
 
 interface IetmData {
@@ -49,41 +49,49 @@ describe("IETM Builder", () => {
 	it("builds the sample ietm", async() => {
 		const ietmPath = resolvePath(import.meta.dirname, "test-utils/sample-ietm");
 
-		const figurePartialPath = resolvePath(ietmPath, "helper-templates/figure.hbs");
-		const figurePartialStr = await readFile(figurePartialPath, "utf-8");
-		const WpHandlebars = Handlebars.create();
-		const figureTemplate = WpHandlebars.compile(figurePartialStr);
-		WpHandlebars.registerHelper("figure", function(this: WorkPackageData, id: string) {
-			const figure = this.figures?.find(f => f.id === id);
+		const pageTemplatePath = resolvePath(ietmPath, "page.hbs");
+		const pageTemplateStr = await readFile(pageTemplatePath, "utf-8");
+		const pageTemplate = handlebars.compile(pageTemplateStr);
+
+		const figureTemplatePath = resolvePath(ietmPath, "helper-templates/figure.hbs");
+		const figureTemplateStr = await readFile(figureTemplatePath, "utf-8");
+		const figureTemplate = handlebars.compile(figureTemplateStr);
+		// eslint-disable-next-line func-names
+		handlebars.registerHelper("figure", function(this: WorkPackageData, id: string) {
+			const figure = this.figures?.find((f) => f.id === id);
 			return figureTemplate(figure);
 		});
 
 		const ietmDataPath = resolvePath(ietmPath, "ietm.json5");
 		const ietmDataStr = await readFile(ietmDataPath, "utf-8");
-		const ietmData = JSON5.parse(ietmDataStr) as IetmData;
+		const ietmData: IetmData = json5.parse(ietmDataStr);
 
-		const manualNames = ietmData.manualGroups.flatMap(g => g.manualNames);
+		const manualNames = ietmData.manualGroups.flatMap((g) => g.manualNames);
 		for (const manualName of manualNames) {
 			const manualPath = resolvePath(ietmPath, manualName);
 			const manualDataPath = resolvePath(manualPath, "manual.json5");
 			const manualDataStr = await readFile(manualDataPath, "utf-8");
-			const manualData = JSON5.parse(manualDataStr) as ManualData;
+			const manualData: ManualData = json5.parse(manualDataStr);
 
 			for (const workPackageName of manualData.workPackageNames) {
 				const workPackageDataPath = resolvePath(manualPath, `${workPackageName}.json5`);
 				const workPackageDataStr = await readFile(workPackageDataPath, "utf-8");
-				const workPackageData = JSON5.parse(workPackageDataStr) as WorkPackageData;
+				const workPackageData: WorkPackageData = json5.parse(workPackageDataStr);
 
 				const workPackagePath = resolvePath(manualPath, `${workPackageName}.hbs`);
 				const workPackageStr = await readFile(workPackagePath, "utf-8");
-				const workPackageTemplate = WpHandlebars.compile(workPackageStr);
-				const workPackageHtml = workPackageTemplate({
+				const workPackageTemplate = handlebars.compile(workPackageStr);
+				const workPackageContext = {
 					ietm: ietmData,
 					manual: manualData,
-					...workPackageData
-				});
+					...workPackageData,
+				};
+				const workPackageHtml = workPackageTemplate(workPackageContext);
 
-				console.log(workPackageHtml);
+				console.log(pageTemplate({
+					...workPackageContext,
+					content: workPackageHtml,
+				}));
 			}
 		}
 	});
