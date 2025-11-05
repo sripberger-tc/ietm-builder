@@ -39,7 +39,7 @@ describe("IETM Builder", () => {
 
 		const manualNames = ietmData.manualGroups.flatMap((g) => g.manualNames);
 		for (const manualName of manualNames) {
-			const manualPath = resolvePath(srcPath, manualName);
+			const manualPath = resolvePath(srcPath, "manuals", manualName);
 			const manualDataPath = resolvePath(manualPath, "manual.json5");
 			const manualDataStr = await readFile(manualDataPath, "utf-8");
 			const manualData: ManualData = json5.parse(manualDataStr);

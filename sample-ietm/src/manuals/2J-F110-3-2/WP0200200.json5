@@ -1,0 +1,43 @@
+{
+	label: "WP 002 00",
+	title: "Introduction",
+	paragraphs: [
+		{
+			id: "001",
+			label: "1",
+			title: "Introduction",
+		},
+		{
+			id: "002",
+			label: "2",
+			title: "General Instructions",
+		},
+		{
+			id: "003",
+			label: "3",
+			title: "Support Equipment - Inspection",
+		},
+		{
+			id: "004",
+			label: "4",
+			title: "Tools Covered By Separate Publications",
+		},
+		{
+			id: "005",
+			label: "5",
+			title: "Use Of Locally Manufactured Tools",
+		},
+		{
+			id: "006",
+			label: "6",
+			title: "IETM Change Recommendation Process",
+		},
+	],
+	tables: [
+		{
+			id: "T001",
+			label: "Table 1",
+			title: "Tools Covered By Separate Publications",
+		},
+	],
+}
