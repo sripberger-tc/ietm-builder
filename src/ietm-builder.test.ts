@@ -1,21 +1,17 @@
 /* eslint-disable no-await-in-loop */
 import {mkdir, readFile, rm, writeFile} from "node:fs/promises";
-import {dirname, resolve as resolvePath} from "node:path";
+import {resolve as resolvePath} from "node:path";
 
-import {findUp} from "find-up";
 import handlebars from "handlebars";
 import json5 from "json5";
 
 import {IetmData, ManualData, WorkPackageData} from "./data-interfaces.js";
+import {sampleIetmPath} from "./test-utils/sample-ietm-path.js";
 
 
 describe("IETM Builder", () => {
 	it("builds the sample ietm", async() => {
-		const packagePath = await findUp("package.json", {cwd: import.meta.dirname});
-		if (!packagePath) throw new Error("could not find project root: package.json not found");
-		const rootPath = dirname(packagePath);
-
-		const ietmPath = resolvePath(rootPath, "sample-ietm");
+		const ietmPath = await sampleIetmPath();
 		const srcPath = resolvePath(ietmPath, "src");
 		const outputPath = resolvePath(ietmPath, "build");
 		await rm(outputPath, {recursive: true, force: true});
