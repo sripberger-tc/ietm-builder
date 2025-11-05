@@ -4,6 +4,7 @@
 /.eslintcache
 /.stryker-tmp/
 /coverage.html
+/sample-ietm/build/
 
 # Editor and file explorer artifacts
 .vscode/
