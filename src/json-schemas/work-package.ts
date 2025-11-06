@@ -1,0 +1,72 @@
+import {FromSchema, JSONSchema} from "json-schema-to-ts";
+
+
+export const workPackageJsonSchema = {
+	type: "object",
+	additionalProperties: false,
+	properties: {
+		label: {type: "string"},
+		title: {type: "string"},
+		paragraphs: {
+			type: "array",
+			items: {
+				type: "object",
+				additionalProperties: false,
+				properties: {
+					id: {type: "string"},
+					label: {type: "string"},
+					title: {type: "string"},
+				},
+				required: [
+					"id",
+					"label",
+					"title",
+				],
+			},
+			default: [],
+		},
+		tables: {
+			type: "array",
+			items: {
+				type: "object",
+				additionalProperties: false,
+				properties: {
+					id: {type: "string"},
+					label: {type: "string"},
+					title: {type: "string"},
+				},
+				required: [
+					"id",
+					"label",
+					"title",
+				],
+			},
+			default: [],
+		},
+		figures: {
+			type: "array",
+			items: {
+				type: "object",
+				additionalProperties: false,
+				properties: {
+					id: {type: "string"},
+					label: {type: "string"},
+					title: {type: "string"},
+					sheets: {type: "array", items: {type: "string"}},
+				},
+				required: [
+					"id",
+					"label",
+					"title",
+					"sheets",
+				],
+			},
+			default: [],
+		},
+	},
+	required: [
+		"label",
+		"title",
+	],
+} as const satisfies JSONSchema;
+export type WorkPackageJson = FromSchema<typeof workPackageJsonSchema>;

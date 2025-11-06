@@ -50,6 +50,7 @@
 		"eslint": "^9.39.1",
 		"find-up": "^8.0.0",
 		"jiti": "^2.6.1",
+		"json-schema-to-ts": "^3.1.1",
 		"mocha": "^11.7.4",
 		"nodemon": "^3.1.10",
 		"sinon": "^19.0.5",
