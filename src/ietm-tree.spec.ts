@@ -178,11 +178,11 @@ describe("IetmTree", () => {
 	): Promise<void> {
 		const manualDir = joinPath(ietmDir, "manuals", name);
 		await mkdir(manualDir, {recursive: true});
-		for (const wpName of workPackageNames) {
-			await writeFile(
+		await Promise.all(workPackageNames.map(
+			async(wpName) => writeFile(
 				joinPath(manualDir, `${wpName}.hbs`),
 				`${name}-${wpName} content`,
-			);
-		}
+			),
+		));
 	}
 });
