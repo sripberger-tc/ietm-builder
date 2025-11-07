@@ -1,29 +1,33 @@
-import {mkdtemp, realpath, rm, writeFile, mkdir} from "node:fs/promises";
-import {tmpdir} from "node:os";
-import {join as joinPath} from "node:path";
+/* eslint-disable @typescript-eslint/naming-convention */
+import {join as joinPath, resolve as resolvePath} from "node:path";
 
 import {expect} from "chai";
+import mockFs from "mock-fs";
 
 import {IetmTree} from "./ietm-tree.js";
 
 
 describe("IetmTree", () => {
-	let ietmDir: string;
+	const ietmDir = resolvePath();
 
-	beforeEach(async() => {
-		// Workaround in case tmpdir returns a symlink, which happens on macOS.
-		// Discussed here: https://github.com/nodejs/node/issues/11422
-		const realtmpdir = await realpath(tmpdir());
-		ietmDir = await mkdtemp(joinPath(realtmpdir, "tc-test-ietm-"));
-	});
-
-	afterEach(async() => {
-		await rm(ietmDir, {recursive: true, force: true});
+	afterEach(() => {
+		mockFs.restore();
 	});
 
 	it("builds a tree from the provided ietm directory", async() => {
-		await createStubManual("foo", ["bar", "baz", "qux"]);
-		await createStubManual("otherManual", ["wp1", "wp2"]);
+		mockFs({
+			manuals: {
+				foo: {
+					"bar.hbs": "foo-bar content",
+					"baz.hbs": "foo-baz content",
+					"qux.hbs": "foo-qux content",
+				},
+				otherManual: {
+					"wp1.hbs": "otherManual-wp1 content",
+					"wp2.hbs": "otherManual-wp1 content",
+				},
+			},
+		});
 
 		expect(await IetmTree.fromDir(ietmDir)).to.deep.equalInAnyOrder({
 			type: "ietm",
@@ -73,9 +77,14 @@ describe("IetmTree", () => {
 	});
 
 	it("does not include manual front pages as work packages", async() => {
-		await writeFile(joinPath(ietmDir, "ietm.json5"), "ietm metadata");
-		await createStubManual("foo", ["bar"]);
-		await writeFile(joinPath(ietmDir, "manuals/foo/front.hbs"), "manual front page");
+		mockFs({
+			manuals: {
+				foo: {
+					"bar.hbs": "bar contents",
+					"front.hbs": "manual front page",
+				},
+			},
+		});
 
 		expect(await IetmTree.fromDir(ietmDir)).to.deep.equalInAnyOrder({
 			type: "ietm",
@@ -98,9 +107,14 @@ describe("IetmTree", () => {
 	});
 
 	it("ignores files without .hbs extension in manual directories", async() => {
-		await writeFile(joinPath(ietmDir, "ietm.json5"), "ietm metadata");
-		await createStubManual("foo", ["bar"]);
-		await writeFile(joinPath(ietmDir, "manuals/foo/stray.txt"), "stray file contents");
+		mockFs({
+			manuals: {
+				foo: {
+					"bar.hbs": "bar contents",
+					"stray.txt": "stray file contents",
+				},
+			},
+		});
 
 		expect(await IetmTree.fromDir(ietmDir)).to.deep.equalInAnyOrder({
 			type: "ietm",
@@ -123,9 +137,14 @@ describe("IetmTree", () => {
 	});
 
 	it("ignores directories with .hbs extension in manual directories", async() => {
-		await writeFile(joinPath(ietmDir, "ietm.json5"), "ietm metadata");
-		await createStubManual("foo", ["bar"]);
-		await mkdir(joinPath(ietmDir, "manuals/foo/stray.hbs"));
+		mockFs({
+			manuals: {
+				foo: {
+					"bar.hbs": "bar content",
+					"stray.hbs": {},
+				},
+			},
+		});
 
 		expect(await IetmTree.fromDir(ietmDir)).to.deep.equalInAnyOrder({
 			type: "ietm",
@@ -148,9 +167,12 @@ describe("IetmTree", () => {
 	});
 
 	it("ignores files included directly in the manuals directory", async() => {
-		await writeFile(joinPath(ietmDir, "ietm.json5"), "ietm metadata");
-		await createStubManual("foo", ["bar"]);
-		await writeFile(joinPath(ietmDir, "manuals/stray"), "stray file contents");
+		mockFs({
+			manuals: {
+				foo: {"bar.hbs": "bar contents"},
+				stray: "stray file contents",
+			},
+		});
 
 		expect(await IetmTree.fromDir(ietmDir)).to.deep.equalInAnyOrder({
 			type: "ietm",
@@ -171,18 +193,4 @@ describe("IetmTree", () => {
 			],
 		});
 	});
-
-	async function createStubManual(
-		name: string,
-		workPackageNames: string[] = [],
-	): Promise<void> {
-		const manualDir = joinPath(ietmDir, "manuals", name);
-		await mkdir(manualDir, {recursive: true});
-		await Promise.all(workPackageNames.map(
-			async(wpName) => writeFile(
-				joinPath(manualDir, `${wpName}.hbs`),
-				`${name}-${wpName} content`,
-			),
-		));
-	}
 });
