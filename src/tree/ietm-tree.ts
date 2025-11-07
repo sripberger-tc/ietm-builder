@@ -11,7 +11,7 @@ export class IetmTree extends Tree {
 	}
 
 	static async fromDir(dir: string): Promise<IetmTree> {
-		const result = new IetmTree(dir);
+		const result = new IetmTree(resolvePath(dir));
 		result.children = await result.getChildren();
 		return result;
 	}

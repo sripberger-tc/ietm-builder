@@ -1,6 +1,6 @@
 import {Dirent} from "node:fs";
 import {readdir} from "node:fs/promises";
-import {basename} from "node:path";
+import {basename, resolve as resolvePath} from "node:path";
 
 import {Tree} from "./tree.js";
 import {WorkPackageTree} from "./work-package-tree.js";
@@ -15,7 +15,8 @@ export class ManualTree extends Tree {
 	}
 
 	static async fromDir(dir: string): Promise<ManualTree> {
-		const result = new ManualTree(dir, basename(dir));
+		const fullDir = resolvePath(dir);
+		const result = new ManualTree(fullDir, basename(fullDir));
 		result.children = await result.getChildren();
 		return result;
 	}

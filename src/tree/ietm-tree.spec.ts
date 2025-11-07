@@ -9,9 +9,9 @@ import {IetmTree} from "./ietm-tree.js";
 
 describe("IetmTree", () => {
 	describe("::fromDir", ()=> {
-		// mockFs makes fake directories and files available in the current working directory.
-		// We'll use this as the base directory of our ietm trees during unit tests.
-		const ietmDir = resolvePath(".");
+		// mockFs makes fake directories and files available in the current working directory,
+		// so we will need an absolute path under that for our unit tests.
+		const ietmDir = resolvePath(".", "path/to/some-ietm");
 
 		afterEach(() => {
 			mockFs.restore();
@@ -19,15 +19,17 @@ describe("IetmTree", () => {
 
 		it("builds a tree from the provided ietm directory", async() => {
 			mockFs({
-				manuals: {
-					foo: {
-						"bar.hbs": "foo-bar content",
-						"baz.hbs": "foo-baz content",
-						"qux.hbs": "foo-qux content",
-					},
-					otherManual: {
-						"wp1.hbs": "otherManual-wp1 content",
-						"wp2.hbs": "otherManual-wp1 content",
+				"path/to/some-ietm": {
+					manuals: {
+						foo: {
+							"bar.hbs": "foo-bar content",
+							"baz.hbs": "foo-baz content",
+							"qux.hbs": "foo-qux content",
+						},
+						otherManual: {
+							"wp1.hbs": "otherManual-wp1 content",
+							"wp2.hbs": "otherManual-wp1 content",
+						},
 					},
 				},
 			});
@@ -79,12 +81,45 @@ describe("IetmTree", () => {
 			});
 		});
 
+		it("resolves relative dir path to absolute", async() => {
+			mockFs({
+				"path/to/some-ietm": {
+					manuals: {
+						foo: {
+							"bar.hbs": "bar contents",
+						},
+					},
+				},
+			});
+
+			expect(await IetmTree.fromDir("path/to/some-ietm")).to.deep.equalInAnyOrder({
+				type: "ietm",
+				dir: ietmDir,
+				children: [
+					{
+						type: "manual",
+						name: "foo",
+						dir: resolvePath(ietmDir, "manuals/foo"),
+						children: [
+							{
+								type: "workPackage",
+								name: "bar",
+								dir: resolvePath(ietmDir, "manuals/foo"),
+							},
+						],
+					},
+				],
+			});
+		});
+
 		it("does not include manual front pages as work packages", async() => {
 			mockFs({
-				manuals: {
-					foo: {
-						"bar.hbs": "bar contents",
-						"front.hbs": "manual front page",
+				"path/to/some-ietm": {
+					manuals: {
+						foo: {
+							"bar.hbs": "bar contents",
+							"front.hbs": "manual front page",
+						},
 					},
 				},
 			});
@@ -111,10 +146,12 @@ describe("IetmTree", () => {
 
 		it("ignores files without .hbs extension in manual directories", async() => {
 			mockFs({
-				manuals: {
-					foo: {
-						"bar.hbs": "bar contents",
-						"stray.txt": "stray file contents",
+				"path/to/some-ietm": {
+					manuals: {
+						foo: {
+							"bar.hbs": "bar contents",
+							"stray.txt": "stray file contents",
+						},
 					},
 				},
 			});
@@ -141,10 +178,12 @@ describe("IetmTree", () => {
 
 		it("ignores directories with .hbs extension in manual directories", async() => {
 			mockFs({
-				manuals: {
-					foo: {
-						"bar.hbs": "bar content",
-						"stray.hbs": {},
+				"path/to/some-ietm": {
+					manuals: {
+						foo: {
+							"bar.hbs": "bar content",
+							"stray.hbs": {},
+						},
 					},
 				},
 			});
@@ -171,9 +210,11 @@ describe("IetmTree", () => {
 
 		it("ignores files included directly in the manuals directory", async() => {
 			mockFs({
-				manuals: {
-					foo: {"bar.hbs": "bar contents"},
-					stray: "stray file contents",
+				"path/to/some-ietm": {
+					manuals: {
+						foo: {"bar.hbs": "bar contents"},
+						stray: "stray file contents",
+					},
 				},
 			});
 
