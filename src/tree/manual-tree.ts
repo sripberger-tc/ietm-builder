@@ -20,16 +20,16 @@ export class ManualTree extends Tree {
 		return result;
 	}
 
-	private static isWorkPackage(entry: Dirent): boolean {
-		return entry.isFile() &&
-			entry.name.endsWith(".hbs") &&
-			entry.name !== "front.hbs";
-	}
-
 	private async getChildren(): Promise<WorkPackageTree[]> {
 		const entries = await readdir(this.dir, {withFileTypes: true});
 		return entries
-			.filter((e) => ManualTree.isWorkPackage(e))
+			.filter((e) => isWorkPackage(e))
 			.map((e) => new WorkPackageTree(this.dir, e.name.slice(0, -4)));
 	}
+}
+
+function isWorkPackage(entry: Dirent): boolean {
+	return entry.isFile() &&
+		entry.name.endsWith(".hbs") &&
+		entry.name !== "front.hbs";
 }
