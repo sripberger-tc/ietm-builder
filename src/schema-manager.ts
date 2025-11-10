@@ -4,8 +4,6 @@ import {Ajv} from "./ajv-wrapper.js";
 
 
 export class SchemaManager {
-	private static _shared?: SchemaManager;
-
 	ajv: Ajv;
 	private _validators: Record<string, ValidateFunction> = {};
 
@@ -15,15 +13,6 @@ export class SchemaManager {
 
 	static create(): SchemaManager {
 		return new SchemaManager(new Ajv({useDefaults: true, allErrors: true}));
-	}
-
-	static shared(): SchemaManager {
-		if (!this._shared) this._shared = SchemaManager.create();
-		return this._shared;
-	}
-
-	static reset(): void {
-		this._shared = undefined;
 	}
 
 	compile(name: string, schema: Schema): void {

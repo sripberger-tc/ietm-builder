@@ -22,33 +22,6 @@ describe("SchemaManager", () => {
 		});
 	});
 
-	describe("::shared", () => {
-		it("creates and returns an instance", () => {
-			const manager = SchemaManager.create();
-			sinon.stub(SchemaManager, "create").returns(manager);
-
-			expect(SchemaManager.shared()).to.equal(manager);
-		});
-
-		it("returns the same instance on subsequent calls", () => {
-			const shared = SchemaManager.shared();
-
-			expect(SchemaManager.shared()).to.equal(shared);
-		});
-	});
-
-	describe("::reset", () => {
-		it("removes the shared instance", () => {
-			SchemaManager.shared();
-			const manager = SchemaManager.create();
-			sinon.stub(SchemaManager, "create").returns(manager);
-
-			SchemaManager.reset();
-
-			expect(SchemaManager.shared()).to.equal(manager);
-		});
-	});
-
 	it("caches compiled json schema validators by name", () => {
 		const manager = SchemaManager.create();
 		const ajvCompile = sinon.spy(manager.ajv, "compile");
