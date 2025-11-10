@@ -3,7 +3,7 @@ import {Schema, ValidateFunction} from "ajv";
 import {Ajv} from "./ajv-wrapper.js";
 
 
-export class SchemaManager {
+export class AjvManager {
 	ajv: Ajv;
 	private _validators: Record<string, ValidateFunction> = {};
 
@@ -11,8 +11,8 @@ export class SchemaManager {
 		this.ajv = ajv;
 	}
 
-	static create(): SchemaManager {
-		return new SchemaManager(new Ajv({useDefaults: true, allErrors: true}));
+	static create(): AjvManager {
+		return new AjvManager(new Ajv({useDefaults: true, allErrors: true}));
 	}
 
 	compile(name: string, schema: Schema): void {

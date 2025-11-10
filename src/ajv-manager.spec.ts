@@ -1,29 +1,29 @@
 import {expect} from "chai";
 import sinon from "sinon";
 
+import {AjvManager} from "./ajv-manager.js";
 import {Ajv, ajvWrapper} from "./ajv-wrapper.js";
-import {SchemaManager} from "./schema-manager.js";
 
 
-describe("SchemaManager", () => {
+describe("AjvManager", () => {
 	describe("::create", () => {
 		it("returns an instance with desired AJV settings", () => {
 			const ajv: Ajv = {} as unknown as Ajv;
 			const ajvStub = sinon.stub().returns(ajv);
 			sinon.replace.usingAccessor(ajvWrapper, "Ajv", ajvStub as unknown as typeof Ajv);
 
-			const result = SchemaManager.create();
+			const result = AjvManager.create();
 
 			expect(ajvStub).to.be.calledOnce;
 			expect(ajvStub).to.be.calledWithNew;
 			expect(ajvStub).to.be.calledWith({useDefaults: true, allErrors: true});
-			expect(result).to.be.an.instanceOf(SchemaManager);
+			expect(result).to.be.an.instanceOf(AjvManager);
 			expect(result.ajv).to.equal(ajv);
 		});
 	});
 
 	it("caches compiled json schema validators by name", () => {
-		const manager = SchemaManager.create();
+		const manager = AjvManager.create();
 		const ajvCompile = sinon.spy(manager.ajv, "compile");
 		const fooBarSchema = {enum: ["foo", "bar"]};
 		const barBazSchema = {enum: ["bar", "baz"]};
@@ -41,7 +41,7 @@ describe("SchemaManager", () => {
 
 	describe("#compile", () => {
 		it("throws if name has already been used", () => {
-			const manager = SchemaManager.create();
+			const manager = AjvManager.create();
 			manager.compile("foo", {});
 
 			expect(() => {
@@ -52,7 +52,7 @@ describe("SchemaManager", () => {
 
 	describe("#validator", () => {
 		it("throws if schema with name has not been compiled", () => {
-			const manager = SchemaManager.create();
+			const manager = AjvManager.create();
 			manager.compile("foo", {});
 
 			expect(() => {
