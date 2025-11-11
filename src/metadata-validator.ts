@@ -1,5 +1,5 @@
 import {AjvManager} from "./ajv-manager.js";
-import {ietmJsonSchema} from "./json-schemas/ietm.js";
+import {IetmJson, ietmJsonSchema} from "./json-schemas/ietm.js";
 import {manualJsonSchema} from "./json-schemas/manual.js";
 import {workPackageJsonSchema} from "./json-schemas/work-package.js";
 
@@ -24,5 +24,9 @@ export class MetadataValidator {
 		this.ajvManager.compile("manual", manualJsonSchema);
 		this.ajvManager.compile("workPackage", workPackageJsonSchema);
 		return this;
+	}
+
+	validateIetm(data: any): IetmJson {
+		return this.ajvManager.validate<IetmJson>("ietm", data);
 	}
 }

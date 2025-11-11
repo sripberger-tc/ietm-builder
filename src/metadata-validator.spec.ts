@@ -46,4 +46,17 @@ describe("MetadataValidator", () => {
 			expect(compileSpy).to.be.calledWith("workPackage", workPackageJsonSchema);
 		});
 	});
+
+	describe("#validateIetm", () => {
+		it("validates ietm metadata", () => {
+			const validator = MetadataValidator.create();
+			const validateStub = sinon.stub(validator.ajvManager, "validate").returnsArg(1);
+			const data = {foo: "bar"};
+
+			const result = validator.validateIetm(data);
+
+			expect(validateStub).to.be.calledOnceWith("ietm", data);
+			expect(result).to.equal(data);
+		});
+	});
 });
