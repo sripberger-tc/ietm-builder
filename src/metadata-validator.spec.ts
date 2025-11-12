@@ -59,4 +59,30 @@ describe("MetadataValidator", () => {
 			expect(result).to.equal(data);
 		});
 	});
+
+	describe("#validateManual", () => {
+		it("validates manual metadata", () => {
+			const validator = MetadataValidator.create();
+			const validateStub = sinon.stub(validator.ajvManager, "validate").returnsArg(1);
+			const data = {foo: "bar"};
+
+			const result = validator.validateManual(data);
+
+			expect(validateStub).to.be.calledOnceWith("manual", data);
+			expect(result).to.equal(data);
+		});
+	});
+
+	describe("#validateWorkPackage", () => {
+		it("validates manual metadata", () => {
+			const validator = MetadataValidator.create();
+			const validateStub = sinon.stub(validator.ajvManager, "validate").returnsArg(1);
+			const data = {foo: "bar"};
+
+			const result = validator.validateWorkPackage(data);
+
+			expect(validateStub).to.be.calledOnceWith("workPackage", data);
+			expect(result).to.equal(data);
+		});
+	});
 });
