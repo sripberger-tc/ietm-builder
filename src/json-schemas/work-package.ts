@@ -69,4 +69,6 @@ export const workPackageJsonSchema = {
 		"title",
 	],
 } as const satisfies JSONSchema;
-export type WorkPackageJson = FromSchema<typeof workPackageJsonSchema>;
+
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+export interface WorkPackageJson extends FromSchema<typeof workPackageJsonSchema> {}

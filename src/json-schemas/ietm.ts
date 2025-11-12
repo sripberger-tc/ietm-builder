@@ -20,4 +20,6 @@ export const ietmJsonSchema = {
 		"date",
 	],
 } as const satisfies JSONSchema;
-export type IetmJson = FromSchema<typeof ietmJsonSchema>;
+
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+export interface IetmJson extends FromSchema<typeof ietmJsonSchema> {}

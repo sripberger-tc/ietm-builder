@@ -15,4 +15,6 @@ export const manualJsonSchema = {
 		"title",
 	],
 } as const satisfies JSONSchema;
-export type ManualJson = FromSchema<typeof manualJsonSchema>;
+
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+export interface ManualJson extends FromSchema<typeof manualJsonSchema> {}
