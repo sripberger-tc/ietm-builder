@@ -5,7 +5,7 @@ import VError from "verror"; // eslint-disable-line @typescript-eslint/naming-co
 
 let Ajv = RealAjv; // eslint-disable-line @typescript-eslint/naming-convention
 
-export class NewMetadataValidator<T = unknown> {
+export class MetadataValidator<T = unknown> {
 	schema: JSONSchema;
 	private _compiledSchema?: ValidateFunction<T>;
 

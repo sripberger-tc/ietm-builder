@@ -4,7 +4,7 @@ import {FromSchema, JSONSchema} from "json-schema-to-ts";
 import sinon, {SinonStub, SinonStubbedInstance} from "sinon";
 import VError from "verror"; // eslint-disable-line @typescript-eslint/naming-convention
 
-import {NewMetadataValidator, ajvWrapper} from "./new-metadata-validator.js";
+import {MetadataValidator, ajvWrapper} from "./metadata-validator.js";
 
 
 const fooSchema = {
@@ -15,11 +15,11 @@ const fooSchema = {
 } as const satisfies JSONSchema;
 type Foo = FromSchema<typeof fooSchema>;
 
-describe("MetadataValidatorNew", () => {
-	let validator: NewMetadataValidator<Foo>;
+describe("MetadataValidator", () => {
+	let validator: MetadataValidator<Foo>;
 
 	beforeEach(() => {
-		validator = new NewMetadataValidator(fooSchema);
+		validator = new MetadataValidator(fooSchema);
 	});
 
 	it("stores the provided json schema", () => {
