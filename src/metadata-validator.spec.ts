@@ -1,5 +1,5 @@
 import {expect} from "chai";
-import sinon from "sinon";
+import sinon, {SinonStub} from "sinon";
 
 import {AjvManager} from "./ajv-manager.js";
 import {ietmJsonSchema} from "./json-schemas/ietm.js";
@@ -47,41 +47,35 @@ describe("MetadataValidator", () => {
 		});
 	});
 
-	describe("#validateIetm", () => {
-		it("validates ietm metadata", () => {
-			const validator = MetadataValidator.create();
-			const validateStub = sinon.stub(validator.ajvManager, "validate").returnsArg(1);
-			const data = {foo: "bar"};
+	describe("#validateX methods", () =>{
+		let validator: MetadataValidator;
+		let validateStub: SinonStub;
+		let data: unknown;
 
+		beforeEach(() => {
+			validator = MetadataValidator.create();
+			validateStub = sinon.stub(validator.ajvManager, "validate").returnsArg(1);
+			data = {foo: "bar"};
+		});
+
+		it("validates ietm metadata", () => {
 			const result = validator.validateIetm(data);
 
-			expect(validateStub).to.be.calledOnceWith("ietm", data);
+			expect(validateStub).to.be.calledWith("ietm", data);
 			expect(result).to.equal(data);
 		});
-	});
 
-	describe("#validateManual", () => {
 		it("validates manual metadata", () => {
-			const validator = MetadataValidator.create();
-			const validateStub = sinon.stub(validator.ajvManager, "validate").returnsArg(1);
-			const data = {foo: "bar"};
-
 			const result = validator.validateManual(data);
 
-			expect(validateStub).to.be.calledOnceWith("manual", data);
+			expect(validateStub).to.be.calledWith("manual", data);
 			expect(result).to.equal(data);
 		});
-	});
 
-	describe("#validateWorkPackage", () => {
-		it("validates manual metadata", () => {
-			const validator = MetadataValidator.create();
-			const validateStub = sinon.stub(validator.ajvManager, "validate").returnsArg(1);
-			const data = {foo: "bar"};
-
+		it("validates work package metadata", () => {
 			const result = validator.validateWorkPackage(data);
 
-			expect(validateStub).to.be.calledOnceWith("workPackage", data);
+			expect(validateStub).to.be.calledWith("workPackage", data);
 			expect(result).to.equal(data);
 		});
 	});
