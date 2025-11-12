@@ -1,9 +1,9 @@
-import {ValidateFunction} from "ajv";
+import {ValidateFunction, Ajv as RealAjv} from "ajv";
 import {JSONSchema} from "json-schema-to-ts";
 import VError from "verror"; // eslint-disable-line @typescript-eslint/naming-convention
 
-import {Ajv} from "./ajv-wrapper.js";
 
+let Ajv = RealAjv; // eslint-disable-line @typescript-eslint/naming-convention
 
 export class NewMetadataValidator<T = unknown> {
 	schema: JSONSchema;
@@ -32,3 +32,14 @@ export class NewMetadataValidator<T = unknown> {
 		return this._compiledSchema;
 	};
 }
+
+export const ajvWrapper = {
+	// eslint-disable-next-line @typescript-eslint/naming-convention
+	get Ajv() {
+		return Ajv;
+	},
+	// eslint-disable-next-line @typescript-eslint/naming-convention
+	set Ajv(value) {
+		Ajv = value;
+	},
+};

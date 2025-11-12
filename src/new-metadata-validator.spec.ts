@@ -1,11 +1,10 @@
-import {ValidateFunction} from "ajv";
+import {Ajv, ValidateFunction} from "ajv";
 import {expect} from "chai";
 import {FromSchema, JSONSchema} from "json-schema-to-ts";
 import sinon, {SinonStub, SinonStubbedInstance} from "sinon";
 import VError from "verror"; // eslint-disable-line @typescript-eslint/naming-convention
 
-import {Ajv, ajvWrapper} from "./ajv-wrapper.js";
-import {NewMetadataValidator} from "./new-metadata-validator.js";
+import {NewMetadataValidator, ajvWrapper} from "./new-metadata-validator.js";
 
 
 const fooSchema = {
