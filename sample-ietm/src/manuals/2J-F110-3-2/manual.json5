@@ -2,7 +2,4 @@
 	label: "IS2J-F110-3-2",
 	title: "Support Equipment",
 	update: false,
-	workPackageNames:[
-		"WP0200200",
-	],
 }
