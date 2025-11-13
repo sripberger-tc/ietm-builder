@@ -10,7 +10,6 @@ export const ietmJsonSchema = {
 		version: {type: "number"},
 		revision: {type: "string"},
 		date: {type: "string"},
-		manualGroups: true, // TODO: Remove when spike script no longer uses it.
 	},
 	required: [
 		"title",

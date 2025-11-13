@@ -8,7 +8,6 @@ export const manualJsonSchema = {
 		label: {type: "string"},
 		title: {type: "string"},
 		update: {type: "boolean", default: false},
-		workPackageNames: true, // TODO: Remove when spike script no longer uses it.
 	},
 	required: [
 		"label",
