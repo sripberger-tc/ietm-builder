@@ -36,14 +36,6 @@ export class IetmBuilder {
 		return this._metadata;
 	}
 
-	async getManualNames(): Promise<string[]> {
-		return readdir(this.manualsDir);
-	}
-
-	async buildManual(name: string): Promise<void> {
-		await new ManualBuilder(this, name).build();
-	}
-
 	async build(): Promise<void> {
 		const manualNames = await this.getManualNames();
 		await Promise.all(manualNames.map(async(n) => this.buildManual(n)));
@@ -52,5 +44,13 @@ export class IetmBuilder {
 	private async readMetadata(): Promise<IetmJson> {
 		const file = resolvePath(this.srcDir, "ietm.json5");
 		return json5.parse(await readFile(file, "utf-8"));
+	}
+
+	private async getManualNames(): Promise<string[]> {
+		return readdir(this.manualsDir);
+	}
+
+	private async buildManual(name: string): Promise<void> {
+		await new ManualBuilder(this, name).build();
 	}
 }

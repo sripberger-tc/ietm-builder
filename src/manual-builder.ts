@@ -42,17 +42,6 @@ export class ManualBuilder {
 		return this.ietmBuilder.getMetadata();
 	}
 
-	async getWorkPackageNames(): Promise<string[]> {
-		const filenames = await readdir(this.srcDir);
-		return filenames
-			.filter((n) => n.endsWith(".hbs"))
-			.map((n) => basename(n, ".hbs"));
-	}
-
-	async buildWorkPackage(name: string): Promise<void> {
-		await new WorkPackageBuilder(this, name).build();
-	}
-
 	async build(): Promise<void> {
 		const workPackageNames = await this.getWorkPackageNames();
 		await Promise.all(workPackageNames.map(async(n) => this.buildWorkPackage(n)));
@@ -61,5 +50,16 @@ export class ManualBuilder {
 	private async readMetadata(): Promise<ManualJson> {
 		const file = resolvePath(this.srcDir, "manual.json5");
 		return json5.parse(await readFile(file, "utf-8"));
+	}
+
+	private async getWorkPackageNames(): Promise<string[]> {
+		const filenames = await readdir(this.srcDir);
+		return filenames
+			.filter((n) => n.endsWith(".hbs"))
+			.map((n) => basename(n, ".hbs"));
+	}
+
+	private async buildWorkPackage(name: string): Promise<void> {
+		await new WorkPackageBuilder(this, name).build();
 	}
 }

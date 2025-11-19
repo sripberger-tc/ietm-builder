@@ -49,24 +49,6 @@ export class WorkPackageBuilder {
 		return this.manualBuilder.getIetmMetadata();
 	}
 
-	async getTemplate(): Promise<TemplateDelegate> {
-		const hbs = handlebars.create();
-		const figureTemplate = await this.templateManager.getFigureTemplate();
-		// eslint-disable-next-line func-names
-		hbs.registerHelper("figure", function(this: WorkPackageJson, id: string) {
-			const figure = this.figures?.find((f) => f.id === id);
-			return figureTemplate(figure);
-		});
-
-		const file = resolvePath(this.srcDir, `${this.workPackageName}.hbs`);
-		return hbs.compile(await readFile(file, "utf-8"));
-	}
-
-	async writeOutput(html: string): Promise<void> {
-		await mkdir(this.outputDir, {recursive: true});
-		await writeFile(this.outputFile, html);
-	}
-
 	async build(): Promise<void> {
 		const workPackageJson = await this.getMetadata();
 		const workPackageTemplate = await this.getTemplate();
@@ -82,5 +64,23 @@ export class WorkPackageBuilder {
 		});
 
 		await this.writeOutput(pageHtml);
+	}
+
+	private async getTemplate(): Promise<TemplateDelegate> {
+		const hbs = handlebars.create();
+		const figureTemplate = await this.templateManager.getFigureTemplate();
+		// eslint-disable-next-line func-names
+		hbs.registerHelper("figure", function(this: WorkPackageJson, id: string) {
+			const figure = this.figures?.find((f) => f.id === id);
+			return figureTemplate(figure);
+		});
+
+		const file = resolvePath(this.srcDir, `${this.workPackageName}.hbs`);
+		return hbs.compile(await readFile(file, "utf-8"));
+	}
+
+	private async writeOutput(html: string): Promise<void> {
+		await mkdir(this.outputDir, {recursive: true});
+		await writeFile(this.outputFile, html);
 	}
 }
