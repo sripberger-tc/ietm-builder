@@ -6,6 +6,7 @@ import json5 from "json5";
 
 import {WorkPackageJson} from "./json-schemas/work-package.js";
 import {ManualBuilder} from "./manual-builder.js";
+import {TemplateManager} from "./template-manager.js";
 
 
 export class WorkPackageBuilder {
@@ -29,6 +30,10 @@ export class WorkPackageBuilder {
 		return resolvePath(this.outputDir, `${this.workPackageName}.html`);
 	}
 
+	get templateManager(): TemplateManager {
+		return this.manualBuilder.templateManager;
+	}
+
 	async getJson(): Promise<WorkPackageJson> {
 		const file = resolvePath(this.srcDir, `${this.workPackageName}.json5`);
 		return json5.parse(await readFile(file, "utf-8"));
@@ -47,7 +52,7 @@ export class WorkPackageBuilder {
 	async build(): Promise<void> {
 		const workPackageJson = await this.getJson();
 		const workPackageTemplate = await this.getTemplate();
-		const pageTemplate = await this.manualBuilder.ietmBuilder.getPageTemplate();
+		const pageTemplate = await this.templateManager.getPageTemplate();
 
 		const pageHtml = pageTemplate({
 			title: workPackageJson.title,

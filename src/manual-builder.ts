@@ -6,6 +6,7 @@ import json5 from "json5";
 
 import {IetmBuilder} from "./ietm-builder.js";
 import {ManualJson} from "./json-schemas/manual.js";
+import {TemplateManager} from "./template-manager.js";
 import {WorkPackageBuilder} from "./work-package-builder.js";
 
 
@@ -25,6 +26,10 @@ export class ManualBuilder {
 
 	get outputDir(): string {
 		return resolvePath(this.ietmBuilder.outputDir, this.name);
+	}
+
+	get templateManager(): TemplateManager {
+		return this.ietmBuilder.templateManager;
 	}
 
 	async getJson(): Promise<ManualJson> {
