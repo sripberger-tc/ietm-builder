@@ -11,8 +11,8 @@ import {TemplateManager} from "./template-manager.js";
 
 export class IetmBuilder {
 	ietmDir: string;
-	ietmJson?: IetmJson;
 	templateManager: TemplateManager;
+	private _metadata: IetmJson;
 
 	constructor(ietmDir: string) {
 		this.ietmDir = ietmDir;
@@ -31,9 +31,9 @@ export class IetmBuilder {
 		return resolvePath(this.ietmDir, "build");
 	}
 
-	async getJson(): Promise<IetmJson> {
-		const file = resolvePath(this.srcDir, "ietm.json5");
-		return json5.parse(await readFile(file, "utf-8"));
+	async getMetadata(): Promise<IetmJson> {
+		if (!this._metadata) this._metadata = await this.readMetadata();
+		return this._metadata;
 	}
 
 	async getManualNames(): Promise<string[]> {
@@ -45,8 +45,12 @@ export class IetmBuilder {
 	}
 
 	async build(): Promise<void> {
-		this.ietmJson = await this.getJson();
 		const manualNames = await this.getManualNames();
 		await Promise.all(manualNames.map(async(n) => this.buildManual(n)));
+	}
+
+	private async readMetadata(): Promise<IetmJson> {
+		const file = resolvePath(this.srcDir, "ietm.json5");
+		return json5.parse(await readFile(file, "utf-8"));
 	}
 }

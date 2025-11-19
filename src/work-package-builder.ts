@@ -4,6 +4,8 @@ import {resolve as resolvePath} from "node:path";
 import handlebars, {TemplateDelegate} from "handlebars";
 import json5 from "json5";
 
+import {IetmJson} from "./json-schemas/ietm.js";
+import {ManualJson} from "./json-schemas/manual.js";
 import {WorkPackageJson} from "./json-schemas/work-package.js";
 import {ManualBuilder} from "./manual-builder.js";
 import {TemplateManager} from "./template-manager.js";
@@ -34,9 +36,17 @@ export class WorkPackageBuilder {
 		return this.manualBuilder.templateManager;
 	}
 
-	async getJson(): Promise<WorkPackageJson> {
+	async getMetadata(): Promise<WorkPackageJson> {
 		const file = resolvePath(this.srcDir, `${this.workPackageName}.json5`);
 		return json5.parse(await readFile(file, "utf-8"));
+	}
+
+	async getManualMetadata(): Promise<ManualJson> {
+		return this.manualBuilder.getMetadata();
+	}
+
+	async getIetmMetadata(): Promise<IetmJson> {
+		return this.manualBuilder.getIetmMetadata();
 	}
 
 	async getTemplate(): Promise<TemplateDelegate> {
@@ -58,15 +68,15 @@ export class WorkPackageBuilder {
 	}
 
 	async build(): Promise<void> {
-		const workPackageJson = await this.getJson();
+		const workPackageJson = await this.getMetadata();
 		const workPackageTemplate = await this.getTemplate();
 		const pageTemplate = await this.templateManager.getPageTemplate();
 
 		const pageHtml = pageTemplate({
 			title: workPackageJson.title,
 			content: workPackageTemplate({
-				ietm: this.manualBuilder.ietmBuilder.ietmJson,
-				manual: this.manualBuilder.manualJson,
+				ietm: await this.getIetmMetadata(),
+				manual: await this.getManualMetadata(),
 				...workPackageJson,
 			}),
 		});
