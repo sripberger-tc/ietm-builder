@@ -47,8 +47,9 @@ export class WorkPackageBuilder {
 	async build(): Promise<void> {
 		const workPackageJson = await this.getJson();
 		const workPackageTemplate = await this.getTemplate();
+		const pageTemplate = await this.manualBuilder.ietmBuilder.getPageTemplate();
 
-		const pageHtml = this.manualBuilder.ietmBuilder.pageTemplate!({
+		const pageHtml = pageTemplate({
 			title: workPackageJson.title,
 			content: workPackageTemplate({
 				ietm: this.manualBuilder.ietmBuilder.ietmJson,

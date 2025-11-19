@@ -12,9 +12,9 @@ import {ManualBuilder} from "./manual-builder.js";
 
 export class IetmBuilder {
 	ietmDir: string;
-	pageTemplate?: TemplateDelegate;
-	figureTemplate?: TemplateDelegate;
 	ietmJson?: IetmJson;
+	private _pageTemplate?: TemplateDelegate;
+	private _figureTemplate?: TemplateDelegate;
 
 	constructor(ietmDir: string) {
 		this.ietmDir = ietmDir;
@@ -32,14 +32,23 @@ export class IetmBuilder {
 		return resolvePath(this.ietmDir, "build");
 	}
 
-	async compileTemplate(file: string): Promise<HandlebarsTemplateDelegate> {
+	async compileTemplate(file: string): Promise<TemplateDelegate> {
 		const templateStr = await readFile(resolvePath(this.srcDir, file), "utf-8");
 		return handlebars.compile(templateStr);
 	}
 
-	async compileSharedTemplates(): Promise<void> {
-		this.pageTemplate = await this.compileTemplate("page.hbs");
-		this.figureTemplate = await this.compileTemplate("helper-templates/figure.hbs");
+	async getPageTemplate(): Promise<TemplateDelegate> {
+		if (!this._pageTemplate) {
+			this._pageTemplate = await this.compileTemplate("page.hbs");
+		}
+		return this._pageTemplate;
+	}
+
+	async getFigureTemplate(): Promise<TemplateDelegate> {
+		if (!this._figureTemplate) {
+			this._figureTemplate = await this.compileTemplate("helper-templates/figure.hbs");
+		}
+		return this._figureTemplate;
 	}
 
 	async getJson(): Promise<IetmJson> {
@@ -57,13 +66,11 @@ export class IetmBuilder {
 	}
 
 	async build(): Promise<void> {
-		await this.compileSharedTemplates();
-
-		const self = this; // eslint-disable-line @typescript-eslint/no-this-alias
+		const figureTemplate = await this.getFigureTemplate();
 		// eslint-disable-next-line func-names
 		handlebars.registerHelper("figure", function(this: WorkPackageJson, id: string) {
 			const figure = this.figures?.find((f) => f.id === id);
-			return self.figureTemplate!(figure);
+			return figureTemplate(figure);
 		});
 
 		this.ietmJson = await this.getJson();
