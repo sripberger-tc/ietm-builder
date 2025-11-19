@@ -8,16 +8,17 @@ import json5 from "json5";
 import {IetmJson} from "./json-schemas/ietm.js";
 import {WorkPackageJson} from "./json-schemas/work-package.js";
 import {ManualBuilder} from "./manual-builder.js";
+import {TemplateManager} from "./template-manager.js";
 
 
 export class IetmBuilder {
 	ietmDir: string;
 	ietmJson?: IetmJson;
-	private _pageTemplate?: TemplateDelegate;
-	private _figureTemplate?: TemplateDelegate;
+	templateManager: TemplateManager;
 
 	constructor(ietmDir: string) {
 		this.ietmDir = ietmDir;
+		this.templateManager = new TemplateManager(this);
 	}
 
 	get srcDir(): string {
@@ -32,23 +33,12 @@ export class IetmBuilder {
 		return resolvePath(this.ietmDir, "build");
 	}
 
-	async compileTemplate(file: string): Promise<TemplateDelegate> {
-		const templateStr = await readFile(resolvePath(this.srcDir, file), "utf-8");
-		return handlebars.compile(templateStr);
-	}
-
 	async getPageTemplate(): Promise<TemplateDelegate> {
-		if (!this._pageTemplate) {
-			this._pageTemplate = await this.compileTemplate("page.hbs");
-		}
-		return this._pageTemplate;
+		return this.templateManager.getPageTemplate();
 	}
 
 	async getFigureTemplate(): Promise<TemplateDelegate> {
-		if (!this._figureTemplate) {
-			this._figureTemplate = await this.compileTemplate("helper-templates/figure.hbs");
-		}
-		return this._figureTemplate;
+		return this.templateManager.getFigureTemplate();
 	}
 
 	async getJson(): Promise<IetmJson> {
