@@ -22,14 +22,14 @@ export class TemplateManager {
 
 	async getPageTemplate(): Promise<TemplateDelegate> {
 		if (!this._pageTemplate) {
-			this._pageTemplate = await this.compileTemplate("page.hbs");
+			this._pageTemplate = await this.compileTemplate("templates/page.hbs");
 		}
 		return this._pageTemplate;
 	}
 
 	async getFigureTemplate(): Promise<TemplateDelegate> {
 		if (!this._figureTemplate) {
-			this._figureTemplate = await this.compileTemplate("helper-templates/figure.hbs");
+			this._figureTemplate = await this.compileTemplate("templates/figure.hbs");
 		}
 		return this._figureTemplate;
 	}
