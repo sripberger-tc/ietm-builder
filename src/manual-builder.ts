@@ -11,39 +11,41 @@ import {WorkPackageBuilder} from "./work-package-builder.js";
 
 export class ManualBuilder {
 	ietmBuilder: IetmBuilder;
-	manualName: string;
+	name: string;
 	manualJson?: ManualJson;
 
 	constructor(ietmBuilder: IetmBuilder, manualName: string) {
 		this.ietmBuilder = ietmBuilder;
-		this.manualName = manualName;
+		this.name = manualName;
 	}
 
-	get manualDir(): string {
-		return resolvePath(this.ietmBuilder.manualsDir, this.manualName);
+	get srcDir(): string {
+		return resolvePath(this.ietmBuilder.manualsDir, this.name);
 	}
 
 	get outputDir(): string {
-		return resolvePath(this.ietmBuilder.outputDir, this.manualName);
+		return resolvePath(this.ietmBuilder.outputDir, this.name);
 	}
 
-	async getManualJson(): Promise<ManualJson> {
-		const file = resolvePath(this.manualDir, "manual.json5");
+	async getJson(): Promise<ManualJson> {
+		const file = resolvePath(this.srcDir, "manual.json5");
 		return json5.parse(await readFile(file, "utf-8"));
 	}
 
 	async getWorkPackageNames(): Promise<string[]> {
-		const filenames = await readdir(this.manualDir);
+		const filenames = await readdir(this.srcDir);
 		return filenames
 			.filter((n) => n.endsWith(".hbs"))
 			.map((n) => basename(n, ".hbs"));
 	}
 
+	async buildWorkPackage(name: string): Promise<void> {
+		await new WorkPackageBuilder(this, name).build();
+	}
+
 	async build(): Promise<void> {
-		this.manualJson = await this.getManualJson();
+		this.manualJson = await this.getJson();
 		const workPackageNames = await this.getWorkPackageNames();
-		await Promise.all(
-			workPackageNames.map(async(n) => new WorkPackageBuilder(this, n).build()),
-		);
+		await Promise.all(workPackageNames.map(async(n) => this.buildWorkPackage(n)));
 	}
 }

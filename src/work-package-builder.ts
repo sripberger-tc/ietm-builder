@@ -17,28 +17,36 @@ export class WorkPackageBuilder {
 		this.workPackageName = workPackageName;
 	}
 
-	get outputFile(): string {
-		return resolvePath(this.manualBuilder.outputDir, `${this.workPackageName}.html`);
+	get srcDir(): string {
+		return this.manualBuilder.srcDir;
 	}
 
-	async getWorkPackageJson(): Promise<WorkPackageJson> {
-		const file = resolvePath(this.manualBuilder.manualDir, `${this.workPackageName}.json5`);
+	get outputDir(): string {
+		return this.manualBuilder.outputDir;
+	}
+
+	get outputFile(): string {
+		return resolvePath(this.outputDir, `${this.workPackageName}.html`);
+	}
+
+	async getJson(): Promise<WorkPackageJson> {
+		const file = resolvePath(this.srcDir, `${this.workPackageName}.json5`);
 		return json5.parse(await readFile(file, "utf-8"));
 	}
 
-	async getWorkPackageTemplate(): Promise<TemplateDelegate> {
-		const file = resolvePath(this.manualBuilder.manualDir, `${this.workPackageName}.hbs`);
+	async getTemplate(): Promise<TemplateDelegate> {
+		const file = resolvePath(this.srcDir, `${this.workPackageName}.hbs`);
 		return handlebars.compile(await readFile(file, "utf-8"));
 	}
 
-	async writeWorkPackageHtml(html: string): Promise<void> {
-		await mkdir(this.manualBuilder.outputDir, {recursive: true});
+	async writeOutput(html: string): Promise<void> {
+		await mkdir(this.outputDir, {recursive: true});
 		await writeFile(this.outputFile, html);
 	}
 
 	async build(): Promise<void> {
-		const workPackageJson = await this.getWorkPackageJson();
-		const workPackageTemplate = await this.getWorkPackageTemplate();
+		const workPackageJson = await this.getJson();
+		const workPackageTemplate = await this.getTemplate();
 
 		const pageHtml = this.manualBuilder.ietmBuilder.pageTemplate!({
 			title: workPackageJson.title,
@@ -49,6 +57,6 @@ export class WorkPackageBuilder {
 			}),
 		});
 
-		await this.writeWorkPackageHtml(pageHtml);
+		await this.writeOutput(pageHtml);
 	}
 }

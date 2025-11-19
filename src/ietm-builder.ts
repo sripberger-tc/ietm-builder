@@ -24,12 +24,12 @@ export class IetmBuilder {
 		return resolvePath(this.ietmDir, "src");
 	}
 
-	get outputDir(): string {
-		return resolvePath(this.ietmDir, "build");
-	}
-
 	get manualsDir(): string {
 		return resolvePath(this.srcDir, "manuals");
+	}
+
+	get outputDir(): string {
+		return resolvePath(this.ietmDir, "build");
 	}
 
 	async compileTemplate(file: string): Promise<HandlebarsTemplateDelegate> {
@@ -42,7 +42,7 @@ export class IetmBuilder {
 		this.figureTemplate = await this.compileTemplate("helper-templates/figure.hbs");
 	}
 
-	async getIetmJson(): Promise<IetmJson> {
+	async getJson(): Promise<IetmJson> {
 		const file = resolvePath(this.srcDir, "ietm.json5");
 		const json = await readFile(file, "utf-8");
 		return json5.parse(json);
@@ -50,6 +50,10 @@ export class IetmBuilder {
 
 	async getManualNames(): Promise<string[]> {
 		return readdir(this.manualsDir);
+	}
+
+	async buildManual(name: string): Promise<void> {
+		await new ManualBuilder(this, name).build();
 	}
 
 	async build(): Promise<void> {
@@ -62,9 +66,9 @@ export class IetmBuilder {
 			return self.figureTemplate!(figure);
 		});
 
-		this.ietmJson = await this.getIetmJson();
+		this.ietmJson = await this.getJson();
 
 		const manualNames = await this.getManualNames();
-		await Promise.all(manualNames.map(async(n) => new ManualBuilder(this, n).build()));
+		await Promise.all(manualNames.map(async(n) => this.buildManual(n)));
 	}
 }
