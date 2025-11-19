@@ -40,8 +40,16 @@ export class WorkPackageBuilder {
 	}
 
 	async getTemplate(): Promise<TemplateDelegate> {
+		const hbs = handlebars.create();
+		const figureTemplate = await this.templateManager.getFigureTemplate();
+		// eslint-disable-next-line func-names
+		hbs.registerHelper("figure", function(this: WorkPackageJson, id: string) {
+			const figure = this.figures?.find((f) => f.id === id);
+			return figureTemplate(figure);
+		});
+
 		const file = resolvePath(this.srcDir, `${this.workPackageName}.hbs`);
-		return handlebars.compile(await readFile(file, "utf-8"));
+		return hbs.compile(await readFile(file, "utf-8"));
 	}
 
 	async writeOutput(html: string): Promise<void> {

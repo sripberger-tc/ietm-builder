@@ -2,11 +2,9 @@
 import {readdir, readFile} from "node:fs/promises";
 import {resolve as resolvePath} from "node:path";
 
-import handlebars, {TemplateDelegate} from "handlebars";
 import json5 from "json5";
 
 import {IetmJson} from "./json-schemas/ietm.js";
-import {WorkPackageJson} from "./json-schemas/work-package.js";
 import {ManualBuilder} from "./manual-builder.js";
 import {TemplateManager} from "./template-manager.js";
 
@@ -33,18 +31,9 @@ export class IetmBuilder {
 		return resolvePath(this.ietmDir, "build");
 	}
 
-	async getPageTemplate(): Promise<TemplateDelegate> {
-		return this.templateManager.getPageTemplate();
-	}
-
-	async getFigureTemplate(): Promise<TemplateDelegate> {
-		return this.templateManager.getFigureTemplate();
-	}
-
 	async getJson(): Promise<IetmJson> {
 		const file = resolvePath(this.srcDir, "ietm.json5");
-		const json = await readFile(file, "utf-8");
-		return json5.parse(json);
+		return json5.parse(await readFile(file, "utf-8"));
 	}
 
 	async getManualNames(): Promise<string[]> {
@@ -56,15 +45,7 @@ export class IetmBuilder {
 	}
 
 	async build(): Promise<void> {
-		const figureTemplate = await this.getFigureTemplate();
-		// eslint-disable-next-line func-names
-		handlebars.registerHelper("figure", function(this: WorkPackageJson, id: string) {
-			const figure = this.figures?.find((f) => f.id === id);
-			return figureTemplate(figure);
-		});
-
 		this.ietmJson = await this.getJson();
-
 		const manualNames = await this.getManualNames();
 		await Promise.all(manualNames.map(async(n) => this.buildManual(n)));
 	}
