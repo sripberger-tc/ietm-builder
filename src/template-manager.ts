@@ -10,6 +10,7 @@ export class TemplateManager {
 	ietmBuilder: IetmBuilder;
 	private _pageTemplate?: TemplateDelegate;
 	private _figureTemplate?: TemplateDelegate;
+	private _tocTemplate?: TemplateDelegate;
 
 	constructor(ietmBuilder: IetmBuilder) {
 		this.ietmBuilder = ietmBuilder;
@@ -32,5 +33,12 @@ export class TemplateManager {
 			this._figureTemplate = await this.compileTemplate("templates/figure.hbs");
 		}
 		return this._figureTemplate;
+	}
+
+	async getTocTemplate(): Promise<TemplateDelegate> {
+		if (!this._tocTemplate) {
+			this._tocTemplate = await this.compileTemplate("templates/toc.hbs");
+		}
+		return this._tocTemplate;
 	}
 }

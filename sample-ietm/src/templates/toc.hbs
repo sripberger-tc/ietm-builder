@@ -1,0 +1,14 @@
+<h1>{{label}} - {{title}}</h1>
+<ul>
+	<li><a href="{{href}}">Title Page</a></li>
+	{{#each children}}
+	<li>
+		<a href="{{href}}">{{label}} - {{title}}</a>
+		<ul>
+			{{#each children}}
+			<li><a href="{{href}}">{{label}}. {{title}}</a></li>
+			{{/each}}
+		</ul>
+	</li>
+	{{/each}}
+</ul>
