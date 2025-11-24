@@ -3,6 +3,10 @@ import {resolve as resolvePath} from "node:path";
 
 import handlebars, {TemplateDelegate} from "handlebars";
 import json5 from "json5";
+import rehypeFormat from "rehype-format";
+import rehypeParse from "rehype-parse";
+import rehypeStringify from "rehype-stringify";
+import {unified} from "unified";
 
 import {IetmJson} from "./json-schemas/ietm.js";
 import {ManualJson} from "./json-schemas/manual.js";
@@ -63,7 +67,13 @@ export class WorkPackageBuilder {
 			}),
 		});
 
-		await this.writeOutput(pageHtml);
+		const formattedHtml = await unified()
+			.use(rehypeParse)
+			.use(rehypeFormat, {indent: "\t"})
+			.use(rehypeStringify)
+			.process(pageHtml);
+
+		await this.writeOutput(formattedHtml.toString());
 	}
 
 	private async getTemplate(): Promise<TemplateDelegate> {

@@ -69,6 +69,10 @@
 		"ajv": "^8.17.1",
 		"handlebars": "^4.7.8",
 		"json5": "^2.2.3",
+		"rehype-format": "^5.0.1",
+		"rehype-parse": "^9.0.1",
+		"rehype-stringify": "^10.0.1",
+		"unified": "^11.0.5",
 		"verror": "^1.10.1"
 	}
 }
