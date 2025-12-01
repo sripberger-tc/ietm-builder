@@ -34,6 +34,7 @@
 		"test:unit:run": "mocha 'dist/mjs/**/*.spec.js' --config .mocharc-unit.yaml",
 		"test:integration:run": "mocha 'dist/mjs/**/*.test.js' --config .mocharc-integration.yaml",
 		"tdd": "nodemon --exec 'npm run test:unit -- -- --reporter min'",
+		"tdd:integration": "nodemon --exec 'npm run test:integration -- -- --reporter min'",
 		"coverage": "stryker run",
 		"preversion": "npm run lint && npm run clean && npm run build && npm run test:run"
 	},
