@@ -1,4 +1,4 @@
-import config from "@sripberger/eslint-config";
+import config from "@traincroft/eslint-config";
 
 
 export default [

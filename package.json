@@ -38,10 +38,10 @@
 		"preversion": "npm run lint && npm run clean && npm run build && npm run test:run"
 	},
 	"devDependencies": {
-		"@sripberger/eslint-config": "^0.2.8",
 		"@stryker-mutator/core": "^9.3.0",
 		"@stryker-mutator/mocha-runner": "^9.3.0",
 		"@stryker-mutator/typescript-checker": "^9.3.0",
+		"@traincroft/eslint-config": "^1.0.0",
 		"@types/chai": "^5.2.3",
 		"@types/chai-as-promised": "^8.0.2",
 		"@types/deep-equal-in-any-order": "^1.0.4",
