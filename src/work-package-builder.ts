@@ -18,6 +18,7 @@ export class WorkPackageBuilder implements WorkPackage {
 	name: string;
 	manual: Manual;
 	ietm: Ietm;
+	private _metadata?: WorkPackageJson;
 
 	constructor(name: string, manual: Manual, ietm: Ietm) {
 		this.name = name;
@@ -38,8 +39,8 @@ export class WorkPackageBuilder implements WorkPackage {
 	}
 
 	async getMetadata(): Promise<WorkPackageJson> {
-		const file = resolvePath(this.srcDir, `${this.name}.json5`);
-		return json5.parse(await readFile(file, "utf-8"));
+		if (!this._metadata) this._metadata = await this.readMetadata();
+		return this._metadata;
 	}
 
 	async build(): Promise<void> {
@@ -63,6 +64,11 @@ export class WorkPackageBuilder implements WorkPackage {
 			.process(pageHtml);
 
 		await this.writeOutput(formattedHtml.toString());
+	}
+
+	private async readMetadata(): Promise<WorkPackageJson> {
+		const file = resolvePath(this.srcDir, `${this.name}.json5`);
+		return json5.parse(await readFile(file, "utf-8"));
 	}
 
 	private async getTemplate(): Promise<TemplateDelegate> {
