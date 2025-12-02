@@ -4,42 +4,32 @@ import {resolve as resolvePath, basename} from "node:path";
 
 import json5 from "json5";
 
-import {IetmBuilder} from "./ietm-builder.js";
-import {IetmJson} from "./json-schemas/ietm.js";
+import {Ietm} from "./ietm.js";
 import {ManualJson} from "./json-schemas/manual.js";
-import {TemplateManager} from "./template-manager.js";
 import {WorkPackageBuilder} from "./work-package-builder.js";
 
 
 export class ManualBuilder {
-	ietmBuilder: IetmBuilder;
+	ietm: Ietm;
 	name: string;
 	private _metadata?: ManualJson;
 
-	constructor(ietmBuilder: IetmBuilder, manualName: string) {
-		this.ietmBuilder = ietmBuilder;
+	constructor(ietm: Ietm, manualName: string) {
+		this.ietm = ietm;
 		this.name = manualName;
 	}
 
 	get srcDir(): string {
-		return resolvePath(this.ietmBuilder.manualsDir, this.name);
+		return resolvePath(this.ietm.manualsDir, this.name);
 	}
 
 	get outputDir(): string {
-		return resolvePath(this.ietmBuilder.outputDir, this.name);
-	}
-
-	get templateManager(): TemplateManager {
-		return this.ietmBuilder.templateManager;
+		return resolvePath(this.ietm.outputDir, this.name);
 	}
 
 	async getMetadata(): Promise<ManualJson> {
 		if (!this._metadata) this._metadata = await this.readMetadata();
 		return this._metadata;
-	}
-
-	async getIetmMetadata(): Promise<IetmJson> {
-		return this.ietmBuilder.getMetadata();
 	}
 
 	async build(): Promise<void> {
@@ -60,6 +50,6 @@ export class ManualBuilder {
 	}
 
 	private async buildWorkPackage(name: string): Promise<void> {
-		await new WorkPackageBuilder(this, name).build();
+		await new WorkPackageBuilder(name, this, this.ietm).build();
 	}
 }

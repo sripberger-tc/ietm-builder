@@ -2,6 +2,7 @@
 import {readdir, readFile} from "node:fs/promises";
 import {resolve as resolvePath} from "node:path";
 
+import {TemplateDelegate} from "handlebars";
 import json5 from "json5";
 
 import {IetmJson} from "./json-schemas/ietm.js";
@@ -29,6 +30,14 @@ export class IetmBuilder {
 
 	get outputDir(): string {
 		return resolvePath(this.ietmDir, "build");
+	}
+
+	async getPageTemplate(): Promise<TemplateDelegate> {
+		return this.templateManager.getPageTemplate();
+	}
+
+	async getFigureTemplate(): Promise<TemplateDelegate> {
+		return this.templateManager.getFigureTemplate();
 	}
 
 	async getMetadata(): Promise<IetmJson> {

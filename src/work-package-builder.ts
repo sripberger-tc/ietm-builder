@@ -8,61 +8,49 @@ import rehypeParse from "rehype-parse";
 import rehypeStringify from "rehype-stringify";
 import {unified} from "unified";
 
-import {IetmJson} from "./json-schemas/ietm.js";
-import {ManualJson} from "./json-schemas/manual.js";
+import {Ietm} from "./ietm.js";
 import {WorkPackageJson} from "./json-schemas/work-package.js";
-import {ManualBuilder} from "./manual-builder.js";
-import {TemplateManager} from "./template-manager.js";
+import {Manual} from "./manual.js";
 
 
 export class WorkPackageBuilder {
-	manualBuilder: ManualBuilder;
-	workPackageName: string;
+	name: string;
+	manual: Manual;
+	ietm: Ietm;
 
-	constructor(manualBuilder: ManualBuilder, workPackageName: string) {
-		this.manualBuilder = manualBuilder;
-		this.workPackageName = workPackageName;
+	constructor(name: string, manual: Manual, ietm: Ietm) {
+		this.name = name;
+		this.manual = manual;
+		this.ietm = ietm;
 	}
 
 	get srcDir(): string {
-		return this.manualBuilder.srcDir;
+		return this.manual.srcDir;
 	}
 
 	get outputDir(): string {
-		return this.manualBuilder.outputDir;
+		return this.manual.outputDir;
 	}
 
 	get outputFile(): string {
-		return resolvePath(this.outputDir, `${this.workPackageName}.html`);
-	}
-
-	get templateManager(): TemplateManager {
-		return this.manualBuilder.templateManager;
+		return resolvePath(this.outputDir, `${this.name}.html`);
 	}
 
 	async getMetadata(): Promise<WorkPackageJson> {
-		const file = resolvePath(this.srcDir, `${this.workPackageName}.json5`);
+		const file = resolvePath(this.srcDir, `${this.name}.json5`);
 		return json5.parse(await readFile(file, "utf-8"));
-	}
-
-	async getManualMetadata(): Promise<ManualJson> {
-		return this.manualBuilder.getMetadata();
-	}
-
-	async getIetmMetadata(): Promise<IetmJson> {
-		return this.manualBuilder.getIetmMetadata();
 	}
 
 	async build(): Promise<void> {
 		const workPackageJson = await this.getMetadata();
 		const workPackageTemplate = await this.getTemplate();
-		const pageTemplate = await this.templateManager.getPageTemplate();
+		const pageTemplate = await this.ietm.getPageTemplate();
 
 		const pageHtml = pageTemplate({
 			title: workPackageJson.title,
 			content: workPackageTemplate({
-				ietm: await this.getIetmMetadata(),
-				manual: await this.getManualMetadata(),
+				ietm: await this.ietm.getMetadata(),
+				manual: await this.manual.getMetadata(),
 				...workPackageJson,
 			}),
 		});
@@ -78,14 +66,14 @@ export class WorkPackageBuilder {
 
 	private async getTemplate(): Promise<TemplateDelegate> {
 		const hbs = handlebars.create();
-		const figureTemplate = await this.templateManager.getFigureTemplate();
+		const figureTemplate = await this.ietm.getFigureTemplate();
 		// eslint-disable-next-line func-names
 		hbs.registerHelper("figure", function(this: WorkPackageJson, id: string) {
 			const figure = this.figures?.find((f) => f.id === id);
 			return figureTemplate(figure);
 		});
 
-		const file = resolvePath(this.srcDir, `${this.workPackageName}.hbs`);
+		const file = resolvePath(this.srcDir, `${this.name}.hbs`);
 		return hbs.compile(await readFile(file, "utf-8"));
 	}
 
