@@ -3,20 +3,20 @@ import {resolve as resolvePath} from "node:path";
 
 import handlebars, {TemplateDelegate} from "handlebars";
 
-import {IetmBuilder} from "./ietm-builder.js";
+import {Ietm} from "./ietm.js";
 
 
 export class TemplateManager {
-	ietmBuilder: IetmBuilder;
+	ietm: Ietm;
 	private _pageTemplate?: TemplateDelegate;
 	private _figureTemplate?: TemplateDelegate;
 
-	constructor(ietmBuilder: IetmBuilder) {
-		this.ietmBuilder = ietmBuilder;
+	constructor(ietm: Ietm) {
+		this.ietm = ietm;
 	}
 
 	async compileTemplate(file: string): Promise<TemplateDelegate> {
-		const templateStr = await readFile(resolvePath(this.ietmBuilder.srcDir, file), "utf-8");
+		const templateStr = await readFile(resolvePath(this.ietm.srcDir, file), "utf-8");
 		return handlebars.compile(templateStr);
 	}
 

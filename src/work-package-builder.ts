@@ -11,9 +11,10 @@ import {unified} from "unified";
 import {Ietm} from "./ietm.js";
 import {WorkPackageJson} from "./json-schemas/work-package.js";
 import {Manual} from "./manual.js";
+import {WorkPackage} from "./work-package.js";
 
 
-export class WorkPackageBuilder {
+export class WorkPackageBuilder implements WorkPackage {
 	name: string;
 	manual: Manual;
 	ietm: Ietm;

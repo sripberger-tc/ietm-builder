@@ -6,10 +6,11 @@ import json5 from "json5";
 
 import {Ietm} from "./ietm.js";
 import {ManualJson} from "./json-schemas/manual.js";
+import {Manual} from "./manual.js";
 import {WorkPackageBuilder} from "./work-package-builder.js";
 
 
-export class ManualBuilder {
+export class ManualBuilder implements Manual {
 	ietm: Ietm;
 	name: string;
 	private _metadata?: ManualJson;
