@@ -14,7 +14,7 @@ import {Manual} from "./manual.js";
 import {WorkPackage} from "./work-package.js";
 
 
-export class WorkPackageBuilder implements WorkPackage {
+export class WorkPackageBuilder {
 	name: string;
 	manual: Manual;
 	ietm: Ietm;
@@ -43,16 +43,22 @@ export class WorkPackageBuilder implements WorkPackage {
 		return this._metadata;
 	}
 
+	async getWorkPackage(): Promise<WorkPackage> {
+		return {
+			name: this.name,
+			metadata: await this.getMetadata(),
+		};
+	}
+
 	async build(): Promise<void> {
 		const workPackageJson = await this.getMetadata();
 		const workPackageTemplate = await this.getTemplate();
-		const pageTemplate = await this.ietm.getPageTemplate();
 
-		const pageHtml = pageTemplate({
+		const pageHtml = this.ietm.pageTemplate({
 			title: workPackageJson.title,
 			content: workPackageTemplate({
-				ietm: await this.ietm.getMetadata(),
-				manual: await this.manual.getMetadata(),
+				ietm: this.ietm.metadata,
+				manual: this.manual.metadata,
 				...workPackageJson,
 			}),
 		});
@@ -73,7 +79,7 @@ export class WorkPackageBuilder implements WorkPackage {
 
 	private async getTemplate(): Promise<TemplateDelegate> {
 		const hbs = handlebars.create();
-		const figureTemplate = await this.ietm.getFigureTemplate();
+		const {figureTemplate} = this.ietm;
 		// eslint-disable-next-line func-names
 		hbs.registerHelper("figure", function(this: WorkPackageJson, id: string) {
 			const figure = this.figures?.find((f) => f.id === id);

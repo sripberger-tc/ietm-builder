@@ -7,7 +7,8 @@ export interface Ietm {
 	srcDir: string;
 	manualsDir: string;
 	outputDir: string;
-	getMetadata(): Promise<IetmJson>;
-	getPageTemplate(): Promise<TemplateDelegate>;
-	getFigureTemplate(): Promise<TemplateDelegate>;
+	metadata: IetmJson;
+
+	pageTemplate: TemplateDelegate;
+	figureTemplate: TemplateDelegate;
 }
