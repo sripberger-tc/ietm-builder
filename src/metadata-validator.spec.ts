@@ -1,19 +1,11 @@
 import {Ajv, ValidateFunction} from "ajv";
 import {expect} from "chai";
-import {FromSchema, JSONSchema} from "json-schema-to-ts";
 import sinon, {SinonStub, SinonStubbedInstance} from "sinon";
 import VError from "verror"; // eslint-disable-line @typescript-eslint/naming-convention
 
 import {MetadataValidator, ajvWrapper} from "./metadata-validator.js";
+import {fooSchema, Foo} from "./test-utils/foo-schema.js";
 
-
-const fooSchema = {
-	type: "object",
-	properties: {
-		foo: {type: "string"},
-	},
-} as const satisfies JSONSchema;
-type Foo = FromSchema<typeof fooSchema>;
 
 describe("MetadataValidator", () => {
 	let validator: MetadataValidator<Foo>;
