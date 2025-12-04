@@ -4,5 +4,5 @@ import {ManualJson} from "./json-schemas/manual.js";
 export interface Manual {
 	srcDir: string;
 	outputDir: string;
-	metadata: ManualJson;
+	getMetadata(): Promise<ManualJson>;
 }

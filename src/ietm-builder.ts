@@ -11,7 +11,7 @@ import {ManualBuilder} from "./manual-builder.js";
 import {TemplateManager} from "./template-manager.js";
 
 
-export class IetmBuilder {
+export class IetmBuilder implements Ietm {
 	ietmDir: string;
 	templateManager: TemplateManager;
 	private _metadata: IetmJson;
@@ -50,21 +50,9 @@ export class IetmBuilder {
 		return this._metadata;
 	}
 
-	async getIetm(): Promise<Ietm> {
-		return {
-			srcDir: this.srcDir,
-			manualsDir: this.manualsDir,
-			outputDir: this.outputDir,
-			metadata: await this.getMetadata(),
-			pageTemplate: await this.templateManager.getPageTemplate(),
-			figureTemplate: await this.templateManager.getFigureTemplate(),
-		};
-	}
-
 	async build(): Promise<void> {
-		const ietm = await this.getIetm();
 		const manualNames = await this.getManualNames();
-		await Promise.all(manualNames.map(async(n) => this.buildManual(n, ietm)));
+		await Promise.all(manualNames.map(async(n) => this.buildManual(n)));
 	}
 
 	private async readMetadata(): Promise<IetmJson> {
@@ -76,7 +64,7 @@ export class IetmBuilder {
 		return readdir(this.manualsDir);
 	}
 
-	private async buildManual(name: string, ietm: Ietm): Promise<void> {
-		await new ManualBuilder(ietm, name).build();
+	private async buildManual(name: string): Promise<void> {
+		await new ManualBuilder(this, name).build();
 	}
 }

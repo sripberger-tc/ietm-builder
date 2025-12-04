@@ -10,7 +10,7 @@ import {Manual} from "./manual.js";
 import {WorkPackageBuilder} from "./work-package-builder.js";
 
 
-export class ManualBuilder {
+export class ManualBuilder implements Manual {
 	ietm: Ietm;
 	name: string;
 	private _metadata?: ManualJson;
@@ -33,18 +33,9 @@ export class ManualBuilder {
 		return this._metadata;
 	}
 
-	async getManual(): Promise<Manual> {
-		return {
-			srcDir: this.srcDir,
-			outputDir: this.outputDir,
-			metadata: await this.getMetadata(),
-		};
-	}
-
 	async build(): Promise<void> {
-		const manual = await this.getManual();
 		const workPackageNames = await this.getWorkPackageNames();
-		await Promise.all(workPackageNames.map(async(n) => this.buildWorkPackage(n, manual)));
+		await Promise.all(workPackageNames.map(async(n) => this.buildWorkPackage(n)));
 	}
 
 	private async readMetadata(): Promise<ManualJson> {
@@ -59,7 +50,7 @@ export class ManualBuilder {
 			.map((n) => basename(n, ".hbs"));
 	}
 
-	private async buildWorkPackage(name: string, manual: Manual): Promise<void> {
-		await new WorkPackageBuilder(name, manual, this.ietm).build();
+	private async buildWorkPackage(name: string): Promise<void> {
+		await new WorkPackageBuilder(name, this, this.ietm).build();
 	}
 }
