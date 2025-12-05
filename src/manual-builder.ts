@@ -15,9 +15,9 @@ export class ManualBuilder implements Manual {
 	name: string;
 	private _metadata?: ManualJson;
 
-	constructor(ietm: Ietm, manualName: string) {
+	constructor(name: string, ietm: Ietm) {
+		this.name = name;
 		this.ietm = ietm;
-		this.name = manualName;
 	}
 
 	get srcDir(): string {

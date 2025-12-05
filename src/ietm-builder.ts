@@ -65,6 +65,6 @@ export class IetmBuilder implements Ietm {
 	}
 
 	private async buildManual(name: string): Promise<void> {
-		await new ManualBuilder(this, name).build();
+		await new ManualBuilder(name, this).build();
 	}
 }
