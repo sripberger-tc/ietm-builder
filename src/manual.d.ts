@@ -1,8 +1,8 @@
-import {ManualJson} from "./json-schemas/manual.js";
+import {ManualMetadata} from "./schemas/manual-metadata.ts";
 
 
 export interface Manual {
 	srcDir: string;
 	outputDir: string;
-	getMetadata(): Promise<ManualJson>;
+	getMetadata(): Promise<ManualMetadata>;
 }

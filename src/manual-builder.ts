@@ -5,15 +5,15 @@ import {resolve as resolvePath, basename} from "node:path";
 import json5 from "json5";
 
 import {Ietm} from "./ietm.js";
-import {ManualJson} from "./json-schemas/manual.js";
 import {Manual} from "./manual.js";
+import {ManualMetadata} from "./schemas/manual-metadata.js";
 import {WorkPackageBuilder} from "./work-package-builder.js";
 
 
 export class ManualBuilder implements Manual {
 	ietm: Ietm;
 	name: string;
-	private _metadata?: ManualJson;
+	private _metadata?: ManualMetadata;
 
 	constructor(name: string, ietm: Ietm) {
 		this.name = name;
@@ -28,7 +28,7 @@ export class ManualBuilder implements Manual {
 		return resolvePath(this.ietm.outputDir, this.name);
 	}
 
-	async getMetadata(): Promise<ManualJson> {
+	async getMetadata(): Promise<ManualMetadata> {
 		if (!this._metadata) this._metadata = await this.readMetadata();
 		return this._metadata;
 	}
@@ -38,7 +38,7 @@ export class ManualBuilder implements Manual {
 		await Promise.all(workPackageNames.map(async(n) => this.buildWorkPackage(n)));
 	}
 
-	private async readMetadata(): Promise<ManualJson> {
+	private async readMetadata(): Promise<ManualMetadata> {
 		const file = resolvePath(this.srcDir, "manual.json5");
 		return json5.parse(await readFile(file, "utf-8"));
 	}

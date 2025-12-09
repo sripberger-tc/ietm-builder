@@ -1,7 +1,7 @@
 import {FromSchema, JSONSchema} from "json-schema-to-ts";
 
 
-export const manualJsonSchema = {
+export const manualMetadataSchema = {
 	type: "object",
 	additionalProperties: false,
 	properties: {
@@ -16,4 +16,4 @@ export const manualJsonSchema = {
 } as const satisfies JSONSchema;
 
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface ManualJson extends FromSchema<typeof manualJsonSchema> {}
+export interface ManualMetadata extends FromSchema<typeof manualMetadataSchema> {}

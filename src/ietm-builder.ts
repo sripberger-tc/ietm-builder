@@ -6,15 +6,15 @@ import {TemplateDelegate} from "handlebars";
 import json5 from "json5";
 
 import {Ietm} from "./ietm.js";
-import {IetmJson} from "./json-schemas/ietm.js";
 import {ManualBuilder} from "./manual-builder.js";
+import {IetmMetadata} from "./schemas/ietm-metadata.js";
 import {TemplateManager} from "./template-manager.js";
 
 
 export class IetmBuilder implements Ietm {
 	ietmDir: string;
 	templateManager: TemplateManager;
-	private _metadata: IetmJson;
+	private _metadata: IetmMetadata;
 
 	constructor(ietmDir: string) {
 		this.ietmDir = ietmDir;
@@ -45,7 +45,7 @@ export class IetmBuilder implements Ietm {
 		return this.templateManager.getFigureTemplate();
 	}
 
-	async getMetadata(): Promise<IetmJson> {
+	async getMetadata(): Promise<IetmMetadata> {
 		if (!this._metadata) this._metadata = await this.readMetadata();
 		return this._metadata;
 	}
@@ -55,7 +55,7 @@ export class IetmBuilder implements Ietm {
 		await Promise.all(manualNames.map(async(n) => this.buildManual(n)));
 	}
 
-	private async readMetadata(): Promise<IetmJson> {
+	private async readMetadata(): Promise<IetmMetadata> {
 		const file = resolvePath(this.srcDir, "ietm.json5");
 		return json5.parse(await readFile(file, "utf-8"));
 	}

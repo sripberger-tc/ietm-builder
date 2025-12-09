@@ -1,7 +1,7 @@
 import {FromSchema, JSONSchema} from "json-schema-to-ts";
 
 
-export const workPackageJsonSchema = {
+export const workPackageMetadataSchema = {
 	type: "object",
 	additionalProperties: false,
 	properties: {
@@ -71,4 +71,4 @@ export const workPackageJsonSchema = {
 } as const satisfies JSONSchema;
 
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface WorkPackageJson extends FromSchema<typeof workPackageJsonSchema> {}
+export interface WorkPackageMetadata extends FromSchema<typeof workPackageMetadataSchema> {}

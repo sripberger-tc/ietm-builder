@@ -9,15 +9,15 @@ import rehypeStringify from "rehype-stringify";
 import {unified} from "unified";
 
 import {Ietm} from "./ietm.js";
-import {WorkPackageJson} from "./json-schemas/work-package.js";
 import {Manual} from "./manual.js";
+import {WorkPackageMetadata} from "./schemas/work-package-metadata.js";
 
 
 export class WorkPackageBuilder {
 	name: string;
 	manual: Manual;
 	ietm: Ietm;
-	private _metadata?: WorkPackageJson;
+	private _metadata?: WorkPackageMetadata;
 
 	constructor(name: string, manual: Manual, ietm: Ietm) {
 		this.name = name;
@@ -37,22 +37,22 @@ export class WorkPackageBuilder {
 		return resolvePath(this.outputDir, `${this.name}.html`);
 	}
 
-	async getMetadata(): Promise<WorkPackageJson> {
+	async getMetadata(): Promise<WorkPackageMetadata> {
 		if (!this._metadata) this._metadata = await this.readMetadata();
 		return this._metadata;
 	}
 
 	async build(): Promise<void> {
-		const workPackageJson = await this.getMetadata();
+		const workPackageMetadata = await this.getMetadata();
 		const workPackageTemplate = await this.getTemplate();
 		const pageTemplate = await this.ietm.getPageTemplate();
 
 		const pageHtml = pageTemplate({
-			title: workPackageJson.title,
+			title: workPackageMetadata.title,
 			content: workPackageTemplate({
 				ietm: await this.ietm.getMetadata(),
 				manual: await this.manual.getMetadata(),
-				...workPackageJson,
+				...workPackageMetadata,
 			}),
 		});
 
@@ -65,7 +65,7 @@ export class WorkPackageBuilder {
 		await this.writeOutput(formattedHtml.toString());
 	}
 
-	private async readMetadata(): Promise<WorkPackageJson> {
+	private async readMetadata(): Promise<WorkPackageMetadata> {
 		const file = resolvePath(this.srcDir, `${this.name}.json5`);
 		return json5.parse(await readFile(file, "utf-8"));
 	}
@@ -74,7 +74,7 @@ export class WorkPackageBuilder {
 		const hbs = handlebars.create();
 		const figureTemplate = await this.ietm.getFigureTemplate();
 		// eslint-disable-next-line func-names
-		hbs.registerHelper("figure", function(this: WorkPackageJson, id: string) {
+		hbs.registerHelper("figure", function(this: WorkPackageMetadata, id: string) {
 			const figure = this.figures?.find((f) => f.id === id);
 			return figureTemplate(figure);
 		});

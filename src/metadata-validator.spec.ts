@@ -14,7 +14,7 @@ describe("MetadataValidator", () => {
 		validator = new MetadataValidator(fooSchema);
 	});
 
-	it("stores the provided json schema", () => {
+	it("stores the provided schema", () => {
 		expect(validator.schema).to.equal(fooSchema);
 	});
 
