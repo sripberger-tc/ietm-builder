@@ -4,8 +4,6 @@ import {JsonParser} from "./parsers/json-parser.js";
 import {Json5Parser} from "./parsers/json5-parser.js";
 
 
-export type MetadataFormat = "json" | "json5";
-
 export interface Parser {
 	parse(str: string): any;
 }
@@ -17,7 +15,7 @@ export class MetadataParser {
 		this.parser = parser;
 	}
 
-	static forFormat(format: MetadataFormat): MetadataParser {
+	static forFormat(format: string): MetadataParser {
 		let parser: Parser;
 		switch (format) {
 			case "json":
@@ -26,6 +24,10 @@ export class MetadataParser {
 			case "json5":
 				parser = new Json5Parser();
 				break;
+			default:
+				throw new VError({
+					name: "unknown_metadata_format",
+				}, `Unknown metadata format '${format}'`);
 		}
 		return new MetadataParser(parser);
 	}

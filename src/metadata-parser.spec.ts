@@ -22,6 +22,15 @@ describe("MetadataParser", () => {
 		it("uses Json5Parser for json5", () => {
 			expect(MetadataParser.forFormat("json5").parser).to.instanceOf(Json5Parser);
 		});
+
+		it("throws for unknown formats", () => {
+			expect(() => {
+				MetadataParser.forFormat("foo");
+			}).to.throw("Unknown metadata format 'foo'").that.satisfies((err: Error) => {
+				expect(err.name).to.equal("unknown_metadata_format");
+				return true;
+			});
+		});
 	});
 
 	describe("#parse", () => {
