@@ -33,7 +33,7 @@ export class RawMetadata {
 		const match = frontMatterPattern.exec(fileContents);
 		if (!match) return undefined;
 
-		return new RawMetadata((match[1] || "json"), match[2]);
+		return new RawMetadata(match[1] || "json", match[2]);
 	}
 
 	parse(): any {
