@@ -1,5 +1,5 @@
-import {readFile} from "node:fs/promises";
 import {createReadStream} from "node:fs";
+import {readFile} from "node:fs/promises";
 import {extname} from "node:path";
 import readLine from "node:readline";
 
@@ -22,7 +22,7 @@ export class RawMetadata {
 		return new RawMetadata(format, contents);
 	}
 
-	static fromFrontMatter(file: string): Promise<RawMetadata | undefined> {
+	static async fromFrontMatter(file: string): Promise<RawMetadata | undefined> {
 		// TODO: Make this less confusing and find better ways to test it.
 		// Especially make sure we're handling situations where "line" events are recieved after
 		// close, which are mentioned in the Readline module docs. Current tests don't cover these
@@ -59,20 +59,22 @@ export class RawMetadata {
 			});
 
 			lineReader.once("error", (err) => {
-				error = err;
+				error = err; // eslint-disable-line @typescript-eslint/no-unsafe-assignment
 				lineReader.close();
 			});
 
 			lineReader.on("close", () => {
 				if (error) {
+					// eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
 					if (error.code === "ENOENT") {
 						resolve(undefined);
 					} else {
+						// eslint-disable-next-line @typescript-eslint/prefer-promise-reject-errors
 						reject(error);
 					}
 				} else if (noFrontMatter) {
 					resolve(undefined);
- 				} else {
+				} else {
 					resolve(new RawMetadata(format || "json", frontMatterLines.join("\n")));
 				}
 			});

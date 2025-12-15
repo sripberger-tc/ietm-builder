@@ -1,4 +1,4 @@
-import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import {mkdir, mkdtemp, rm, writeFile} from "node:fs/promises";
 import {join as joinPath} from "node:path";
 
 import {expect} from "chai";
@@ -19,7 +19,7 @@ describe("RawMetadata", () => {
 			file = joinPath(dir, "file.foo");
 		});
 
-		afterEach(async () => {
+		afterEach(async() => {
 			await rm(dir, {recursive: true, force: true});
 		});
 
