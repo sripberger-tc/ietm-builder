@@ -1,5 +1,6 @@
 import {EventEmitter} from "node:events";
 
+import {FileOps} from "./file-ops.js";
 import {RawMetadata} from "./raw-metadata.js";
 
 
@@ -37,6 +38,10 @@ export class FrontMatterReader {
 
 	private get contents(): string {
 		return this._lines.join("\n");
+	}
+
+	static forFile(file: string): FrontMatterReader {
+		return new FrontMatterReader(FileOps.createLineReader(file) as unknown as LineReader);
 	}
 
 	async read(): Promise<RawMetadata | undefined> {

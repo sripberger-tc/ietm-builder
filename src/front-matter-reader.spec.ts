@@ -1,8 +1,10 @@
 import {EventEmitter} from "node:events";
+import {Interface as ReadLineInterface} from "node:readline";
 
 import {expect} from "chai";
 import sinon, {SinonSpy, SinonStub} from "sinon";
 
+import {FileOps} from "./file-ops.js";
 import {FrontMatterReader, LineReaderError, LineReaderEvents} from "./front-matter-reader.js";
 
 
@@ -11,6 +13,16 @@ class TestLineReader extends EventEmitter<LineReaderEvents> {
 }
 
 describe("FrontMatterReader", () => {
+	describe("::forFile", () => {
+		it("creates and instance with a line reader for the provided file", () => {
+			const file = "/path/to/file";
+			const lineReader = new TestLineReader() as unknown as ReadLineInterface;
+			sinon.stub(FileOps, "createLineReader").withArgs(file).returns(lineReader);
+
+			expect(FrontMatterReader.forFile(file).lineReader).to.equal(lineReader);
+		});
+	});
+
 	describe("#read", () => {
 		let lineReader: TestLineReader;
 		let closeSpy: SinonStub;
