@@ -1,4 +1,7 @@
+import {createReadStream} from "node:fs";
 import {readFile} from "node:fs/promises";
+import readLine from "node:readline";
+import {Readable} from "node:stream";
 
 // eslint-disable-next-line @typescript-eslint/no-extraneous-class
 export abstract class FileOps {
@@ -14,5 +17,16 @@ export abstract class FileOps {
 			if (err.code === "ENOENT") return undefined;
 			throw err;
 		}
+	}
+
+	static createReadStream(file: string): Readable {
+		return createReadStream(file);
+	}
+
+	static createLineReader(file: string): readLine.Interface {
+		return readLine.createInterface({
+			input: this.createReadStream(file),
+			crlfDelay: Infinity,
+		});
 	}
 }
