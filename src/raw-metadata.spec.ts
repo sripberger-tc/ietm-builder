@@ -5,66 +5,47 @@ import {expect} from "chai";
 import sinon from "sinon";
 import tempDir from "temp-dir";
 
+import {FileOps} from "./file-ops.js";
 import {MetadataParser} from "./metadata-parser.js";
 import {RawMetadata} from "./raw-metadata.js";
 
 
 describe("RawMetadata", () => {
 	describe("::fromFile", () => {
-		let dir: string;
-		let file: string;
-
-		beforeEach(async() => {
-			dir = await mkdtemp(joinPath(tempDir, "ietm-builder-test-"));
-			file = joinPath(dir, "file.foo");
-		});
-
-		afterEach(async() => {
-			await rm(dir, {recursive: true, force: true});
-		});
-
 		it("creates an instance from the extension and entire contents of a file", async() => {
-			await writeFile(file, "file contents");
+			sinon.stub(FileOps, "tryRead").withArgs("/path/to/file.foo").resolves("file contents");
 
-			expect(await RawMetadata.fromFile(file)).to.include({
+			expect(await RawMetadata.fromFile("/path/to/file.foo")).to.include({
 				format: "foo",
 				contents: "file contents",
 			});
 		});
 
 		it("resolves with undefined if the file does not exist", async() => {
-			expect(await RawMetadata.fromFile(file)).to.be.undefined;
-		});
+			sinon.stub(FileOps, "tryRead").withArgs("/path/to/file.foo").resolves();
 
-		it("rejects for other file read errors", async() => {
-			// Create a directory instead of a file.
-			// This will cause EISDIR when read as a file.
-			await mkdir(file);
-
-			await expect(RawMetadata.fromFile(file)).to.be.rejected;
+			expect(await RawMetadata.fromFile("/path/to/file.foo")).to.be.undefined;
 		});
 
 		it("resolves with undefined if the file is empty", async() => {
-			await writeFile(file, "");
+			sinon.stub(FileOps, "tryRead").withArgs("/path/to/file.foo").resolves("");
 
-			expect(await RawMetadata.fromFile(file)).to.be.undefined;
+			expect(await RawMetadata.fromFile("/path/to/file.foo")).to.be.undefined;
 		});
 
 		it("lowercases extension to determine the format", async() => {
-			const otherFile = joinPath(dir, "file.FOO");
-			await writeFile(otherFile, "file contents");
+			sinon.stub(FileOps, "tryRead").withArgs("/path/to/file.FOO").resolves("file contents");
 
-			expect(await RawMetadata.fromFile(otherFile)).to.include({
+			expect(await RawMetadata.fromFile("/path/to/file.FOO")).to.include({
 				format: "foo",
 				contents: "file contents",
 			});
 		});
 
 		it("defaults to json format if there is no extension", async() => {
-			const otherFile = joinPath(dir, "file");
-			await writeFile(otherFile, "file contents");
+			sinon.stub(FileOps, "tryRead").withArgs("/path/to/file").resolves("file contents");
 
-			expect(await RawMetadata.fromFile(otherFile)).to.include({
+			expect(await RawMetadata.fromFile("/path/to/file")).to.include({
 				format: "json",
 				contents: "file contents",
 			});

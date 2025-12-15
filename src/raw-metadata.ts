@@ -1,8 +1,8 @@
 import {createReadStream} from "node:fs";
-import {readFile} from "node:fs/promises";
 import {extname} from "node:path";
 import readLine from "node:readline";
 
+import {FileOps} from "./file-ops.js";
 import {MetadataParser} from "./metadata-parser.js";
 
 
@@ -16,7 +16,7 @@ export class RawMetadata {
 	}
 
 	static async fromFile(file: string): Promise<RawMetadata | undefined> {
-		const contents = await tryReadFile(file);
+		const contents = await FileOps.tryRead(file);
 		if (!contents) return undefined;
 		const format = extname(file).slice(1).toLowerCase() || "json";
 		return new RawMetadata(format, contents);
@@ -83,15 +83,5 @@ export class RawMetadata {
 
 	parse(): any {
 		return MetadataParser.forFormat(this.format).parse(this.contents);
-	}
-}
-
-async function tryReadFile(file: string): Promise<string | undefined> {
-	try {
-		return await readFile(file, "utf-8");
-	} catch (err) {
-		// eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
-		if (err.code === "ENOENT") return undefined;
-		throw err;
 	}
 }
