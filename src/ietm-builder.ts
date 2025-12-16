@@ -7,7 +7,7 @@ import json5 from "json5";
 
 import {Ietm} from "./ietm.js";
 import {ManualBuilder} from "./manual-builder.js";
-import {IetmMetadata} from "./schemas/ietm-metadata.js";
+import {IetmMetadata} from "./metadata-validators/ietm.js";
 import {TemplateManager} from "./template-manager.js";
 
 

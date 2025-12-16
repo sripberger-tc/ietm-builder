@@ -1,6 +1,6 @@
 import {TemplateDelegate} from "handlebars";
 
-import {IetmMetadata} from "./schemas/ietm-metadata.ts";
+import {IetmMetadata} from "./metadata-validators/ietm.ts";
 
 
 export interface Ietm {

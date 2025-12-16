@@ -1,4 +1,4 @@
-import {ManualMetadata} from "./schemas/manual-metadata.ts";
+import {ManualMetadata} from "./metadata-validators/manual.ts";
 
 
 export interface Manual {

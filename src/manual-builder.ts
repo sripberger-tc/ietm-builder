@@ -6,7 +6,7 @@ import json5 from "json5";
 
 import {Ietm} from "./ietm.js";
 import {Manual} from "./manual.js";
-import {ManualMetadata} from "./schemas/manual-metadata.js";
+import {ManualMetadata} from "./metadata-validators/manual.js";
 import {WorkPackageBuilder} from "./work-package-builder.js";
 
 

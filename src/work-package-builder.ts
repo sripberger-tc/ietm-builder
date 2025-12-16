@@ -10,7 +10,7 @@ import {unified} from "unified";
 
 import {Ietm} from "./ietm.js";
 import {Manual} from "./manual.js";
-import {WorkPackageMetadata} from "./schemas/work-package-metadata.js";
+import {WorkPackageMetadata} from "./metadata-validators/work-package.js";
 
 
 export class WorkPackageBuilder {

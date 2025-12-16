@@ -1,5 +1,7 @@
 import {FromSchema, JSONSchema} from "json-schema-to-ts";
 
+import {MetadataValidator} from "../metadata-validator.js";
+
 
 export const ietmMetadataSchema = {
 	type: "object",
@@ -22,3 +24,5 @@ export const ietmMetadataSchema = {
 
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface IetmMetadata extends FromSchema<typeof ietmMetadataSchema> {}
+
+export const ietmMetadataValidator = new MetadataValidator<IetmMetadata>(ietmMetadataSchema);
