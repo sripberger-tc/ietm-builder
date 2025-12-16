@@ -14,6 +14,14 @@ export class RawMetadata {
 		this.contents = contents;
 	}
 
+	static async parseFile(file: string): Promise<any> {
+		return (await this.fromFile(file))?.parse();
+	}
+
+	static async parseFrontMatter(file: string): Promise<any> {
+		return (await this.fromFrontMatter(file))?.parse();
+	}
+
 	static async fromFile(file: string): Promise<RawMetadata | undefined> {
 		const contents = await FileOps.tryRead(file);
 		if (!contents) return undefined;
