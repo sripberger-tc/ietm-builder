@@ -18,32 +18,36 @@ describe("RawMetadata", () => {
 		await rm(testDir, {recursive: true, force: true});
 	});
 
-	it("loads instances from files", async() => {
-		const file = joinPath(testDir, "file.foo");
-		const nonExisting = joinPath(testDir, "non-existing");
-		await writeFile(file, "file contents");
+	it("parses json metadata", async() => {
+		const jsonFile = joinPath(testDir, "file.json");
+		await writeFile(jsonFile, "{\"foo\":\"bar\"}");
 
-		expect(await RawMetadata.fromFile(file)).to.include({
-			format: "foo",
-			contents: "file contents",
-		});
-		expect(await RawMetadata.fromFile(nonExisting)).to.be.undefined;
+		const frontMatterFile = joinPath(testDir, "file");
+		await writeFile(frontMatterFile, "---json\n{\"baz\":\"qux\"}\n---\nother contents");
+
+		expect(await RawMetadata.parseFile(jsonFile)).to.deep.equal({foo: "bar"});
+		expect(await RawMetadata.parseFrontMatter(frontMatterFile)).to.deep.equal({baz: "qux"});
 	});
 
-	it("loads instances from front matter", async() => {
-		const frontMatter = joinPath(testDir, "front-matter");
-		await writeFile(frontMatter, "---foo\nfront\nmatter\n---\nother contents");
+	it("parses json5 metadata", async() => {
+		const jsonFile = joinPath(testDir, "file.json5");
+		await writeFile(jsonFile, "{foo:\"bar\"}");
 
-		const noFrontMatter = joinPath(testDir, "no-front-matter");
-		await writeFile(noFrontMatter, "foo\nfront\nmatter\n---\nother contents");
+		const frontMatterFile = joinPath(testDir, "file");
+		await writeFile(frontMatterFile, "---json5\n{baz:\"qux\"}\n---\nother contents");
 
-		const nonExisting = joinPath(testDir, "non-existing");
+		expect(await RawMetadata.parseFile(jsonFile)).to.deep.equal({foo: "bar"});
+		expect(await RawMetadata.parseFrontMatter(frontMatterFile)).to.deep.equal({baz: "qux"});
+	});
 
-		expect(await RawMetadata.fromFrontMatter(frontMatter)).to.include({
-			format: "foo",
-			contents: "front\nmatter",
-		});
-		expect(await RawMetadata.fromFrontMatter(noFrontMatter)).to.be.undefined;
-		expect(await RawMetadata.fromFrontMatter(nonExisting)).to.be.undefined;
+	it("returns undefined for non-existing metadata", async() => {
+		const nonExistingFile = joinPath(testDir, "non-existing");
+
+		const noFrontMatterFile = joinPath(testDir, "no-front-matter");
+		await writeFile(noFrontMatterFile, "foo\nfront\nmatter\n---\nother contents");
+
+		expect(await RawMetadata.parseFile(nonExistingFile)).to.be.undefined;
+		expect(await RawMetadata.parseFrontMatter(nonExistingFile)).to.be.undefined;
+		expect(await RawMetadata.parseFrontMatter(noFrontMatterFile)).to.be.undefined;
 	});
 });
