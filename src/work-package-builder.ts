@@ -8,18 +8,29 @@ import rehypeParse from "rehype-parse";
 import rehypeStringify from "rehype-stringify";
 import {unified} from "unified";
 
-import {Ietm} from "./ietm.js";
-import {Manual} from "./manual.js";
+import {IetmMetadata} from "./metadata-validators/ietm.js";
+import {ManualMetadata} from "./metadata-validators/manual.js";
 import {WorkPackageMetadata} from "./metadata-validators/work-package.js";
 
+export interface WorkPackageBuilderManual {
+	srcDir: string;
+	outputDir: string;
+	getMetadata(): Promise<ManualMetadata>;
+}
+
+export interface WorkPackageBuilderIetm {
+	getMetadata(): Promise<IetmMetadata>;
+	getPageTemplate(): Promise<TemplateDelegate>;
+	getFigureTemplate(): Promise<TemplateDelegate>;
+}
 
 export class WorkPackageBuilder {
 	name: string;
-	manual: Manual;
-	ietm: Ietm;
+	manual: WorkPackageBuilderManual;
+	ietm: WorkPackageBuilderIetm;
 	private _metadata?: WorkPackageMetadata;
 
-	constructor(name: string, manual: Manual, ietm: Ietm) {
+	constructor(name: string, manual: WorkPackageBuilderManual, ietm: WorkPackageBuilderIetm) {
 		this.name = name;
 		this.manual = manual;
 		this.ietm = ietm;

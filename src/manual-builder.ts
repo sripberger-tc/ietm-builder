@@ -4,18 +4,22 @@ import {resolve as resolvePath, basename} from "node:path";
 
 import json5 from "json5";
 
-import {Ietm} from "./ietm.js";
-import {Manual} from "./manual.js";
 import {ManualMetadata} from "./metadata-validators/manual.js";
-import {WorkPackageBuilder} from "./work-package-builder.js";
+import {WorkPackageBuilder, WorkPackageBuilderIetm} from "./work-package-builder.js";
 
 
-export class ManualBuilder implements Manual {
-	ietm: Ietm;
+export interface ManualBuilderIetm extends WorkPackageBuilderIetm {
+	srcDir: string;
+	manualsDir: string;
+	outputDir: string;
+}
+
+export class ManualBuilder {
+	ietm: ManualBuilderIetm;
 	name: string;
 	private _metadata?: ManualMetadata;
 
-	constructor(name: string, ietm: Ietm) {
+	constructor(name: string, ietm: ManualBuilderIetm) {
 		this.name = name;
 		this.ietm = ietm;
 	}

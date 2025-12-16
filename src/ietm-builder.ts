@@ -5,13 +5,12 @@ import {resolve as resolvePath} from "node:path";
 import {TemplateDelegate} from "handlebars";
 import json5 from "json5";
 
-import {Ietm} from "./ietm.js";
 import {ManualBuilder} from "./manual-builder.js";
 import {IetmMetadata} from "./metadata-validators/ietm.js";
 import {TemplateManager} from "./template-manager.js";
 
 
-export class IetmBuilder implements Ietm {
+export class IetmBuilder {
 	ietmDir: string;
 	templateManager: TemplateManager;
 	private _metadata: IetmMetadata;
