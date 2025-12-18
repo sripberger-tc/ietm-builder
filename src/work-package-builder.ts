@@ -12,6 +12,7 @@ import {IetmMetadata} from "./metadata-validators/ietm.js";
 import {ManualMetadata} from "./metadata-validators/manual.js";
 import {WorkPackageMetadata} from "./metadata-validators/work-package.js";
 
+
 export interface WorkPackageBuilderManual {
 	srcDir: string;
 	outputDir: string;
