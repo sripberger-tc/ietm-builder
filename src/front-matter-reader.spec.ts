@@ -106,6 +106,7 @@ describe("FrontMatterReader", () => {
 			lineReader.emit("line", "---");
 			lineReader.emit("line", "More contents");
 			lineReader.emit("line", "Yet more contents");
+			lineReader.emit("line", "fake end delimiter---");
 			lineReader.emit("close");
 
 			expect(await readPromise).to.be.undefined;

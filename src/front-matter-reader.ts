@@ -61,15 +61,10 @@ export class FrontMatterReader {
 	}
 
 	private handleLine(line: string): void {
-		switch (this._state) {
-			case "ready":
-				this.handleFirstLine(line);
-				break;
-			case "reading":
-				this.handleFrontMatterLine(line);
-				break;
-			default:
-				break;
+		if (this._state === "ready") {
+			this.handleFirstLine(line);
+		} else if (this._state === "reading") {
+			this.handleFrontMatterLine(line);
 		}
 	}
 
