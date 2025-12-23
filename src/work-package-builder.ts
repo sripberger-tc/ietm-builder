@@ -2,15 +2,20 @@ import {mkdir, readFile, writeFile} from "node:fs/promises";
 import {resolve as resolvePath} from "node:path";
 
 import handlebars, {TemplateDelegate} from "handlebars";
-import json5 from "json5";
 import rehypeFormat from "rehype-format";
 import rehypeParse from "rehype-parse";
 import rehypeStringify from "rehype-stringify";
 import {unified} from "unified";
 
+import {MetadataSourceSpec} from "./metadata-source.js";
+import {MetadataSubject} from "./metadata-subject.js";
+import {MetadataValidator} from "./metadata-validator.js";
 import {IetmMetadata} from "./metadata-validators/ietm.js";
 import {ManualMetadata} from "./metadata-validators/manual.js";
-import {WorkPackageMetadata} from "./metadata-validators/work-package.js";
+import {
+	WorkPackageMetadata,
+	workPackageMetadataValidator,
+} from "./metadata-validators/work-package.js";
 
 
 export interface WorkPackageBuilderManual {
@@ -25,13 +30,13 @@ export interface WorkPackageBuilderIetm {
 	getFigureTemplate(): Promise<TemplateDelegate>;
 }
 
-export class WorkPackageBuilder {
+export class WorkPackageBuilder extends MetadataSubject<WorkPackageMetadata> {
 	name: string;
 	manual: WorkPackageBuilderManual;
 	ietm: WorkPackageBuilderIetm;
-	private _metadata?: WorkPackageMetadata;
 
 	constructor(name: string, manual: WorkPackageBuilderManual, ietm: WorkPackageBuilderIetm) {
+		super();
 		this.name = name;
 		this.manual = manual;
 		this.ietm = ietm;
@@ -49,9 +54,12 @@ export class WorkPackageBuilder {
 		return resolvePath(this.outputDir, `${this.name}.html`);
 	}
 
-	async getMetadata(): Promise<WorkPackageMetadata> {
-		if (!this._metadata) this._metadata = await this.readMetadata();
-		return this._metadata;
+	get metadataSources(): MetadataSourceSpec[] {
+		return [resolvePath(this.srcDir, `${this.name}.json5`)];
+	}
+
+	get metadataValidator(): MetadataValidator<WorkPackageMetadata> {
+		return workPackageMetadataValidator;
 	}
 
 	async build(): Promise<void> {
@@ -75,11 +83,6 @@ export class WorkPackageBuilder {
 			.process(pageHtml);
 
 		await this.writeOutput(formattedHtml.toString());
-	}
-
-	private async readMetadata(): Promise<WorkPackageMetadata> {
-		const file = resolvePath(this.srcDir, `${this.name}.json5`);
-		return json5.parse(await readFile(file, "utf-8"));
 	}
 
 	private async getTemplate(): Promise<TemplateDelegate> {

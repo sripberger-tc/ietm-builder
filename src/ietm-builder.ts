@@ -1,21 +1,23 @@
 
-import {readdir, readFile} from "node:fs/promises";
+import {readdir} from "node:fs/promises";
 import {resolve as resolvePath} from "node:path";
 
 import {TemplateDelegate} from "handlebars";
-import json5 from "json5";
 
 import {ManualBuilder} from "./manual-builder.js";
-import {IetmMetadata} from "./metadata-validators/ietm.js";
+import {MetadataSourceSpec} from "./metadata-source.js";
+import {MetadataSubject} from "./metadata-subject.js";
+import {MetadataValidator} from "./metadata-validator.js";
+import {IetmMetadata, ietmMetadataValidator} from "./metadata-validators/ietm.js";
 import {TemplateManager} from "./template-manager.js";
 
 
-export class IetmBuilder {
+export class IetmBuilder extends MetadataSubject<IetmMetadata> {
 	ietmDir: string;
 	templateManager: TemplateManager;
-	private _metadata: IetmMetadata;
 
 	constructor(ietmDir: string) {
+		super();
 		this.ietmDir = ietmDir;
 		this.templateManager = new TemplateManager(this.templatesDir);
 	}
@@ -36,6 +38,14 @@ export class IetmBuilder {
 		return resolvePath(this.ietmDir, "build");
 	}
 
+	get metadataSources(): MetadataSourceSpec[] {
+		return [resolvePath(this.srcDir, "ietm.json5")];
+	}
+
+	get metadataValidator(): MetadataValidator<IetmMetadata> {
+		return ietmMetadataValidator;
+	}
+
 	async getPageTemplate(): Promise<TemplateDelegate> {
 		return this.templateManager.getPageTemplate();
 	}
@@ -44,19 +54,9 @@ export class IetmBuilder {
 		return this.templateManager.getFigureTemplate();
 	}
 
-	async getMetadata(): Promise<IetmMetadata> {
-		if (!this._metadata) this._metadata = await this.readMetadata();
-		return this._metadata;
-	}
-
 	async build(): Promise<void> {
 		const manualNames = await this.getManualNames();
 		await Promise.all(manualNames.map(async(n) => this.buildManual(n)));
-	}
-
-	private async readMetadata(): Promise<IetmMetadata> {
-		const file = resolvePath(this.srcDir, "ietm.json5");
-		return json5.parse(await readFile(file, "utf-8"));
 	}
 
 	private async getManualNames(): Promise<string[]> {

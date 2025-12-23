@@ -1,10 +1,10 @@
 import {readdir} from "fs/promises";
-import {readFile} from "node:fs/promises";
 import {resolve as resolvePath, basename} from "node:path";
 
-import json5 from "json5";
-
-import {ManualMetadata} from "./metadata-validators/manual.js";
+import {MetadataSourceSpec} from "./metadata-source.js";
+import {MetadataSubject} from "./metadata-subject.js";
+import {MetadataValidator} from "./metadata-validator.js";
+import {ManualMetadata, manualMetadataValidator} from "./metadata-validators/manual.js";
 import {WorkPackageBuilder, WorkPackageBuilderIetm} from "./work-package-builder.js";
 
 
@@ -14,12 +14,12 @@ export interface ManualBuilderIetm extends WorkPackageBuilderIetm {
 	outputDir: string;
 }
 
-export class ManualBuilder {
+export class ManualBuilder extends MetadataSubject<ManualMetadata> {
 	ietm: ManualBuilderIetm;
 	name: string;
-	private _metadata?: ManualMetadata;
 
 	constructor(name: string, ietm: ManualBuilderIetm) {
+		super();
 		this.name = name;
 		this.ietm = ietm;
 	}
@@ -32,19 +32,17 @@ export class ManualBuilder {
 		return resolvePath(this.ietm.outputDir, this.name);
 	}
 
-	async getMetadata(): Promise<ManualMetadata> {
-		if (!this._metadata) this._metadata = await this.readMetadata();
-		return this._metadata;
+	get metadataSources(): MetadataSourceSpec[] {
+		return [resolvePath(this.srcDir, "manual.json5")];
+	}
+
+	get metadataValidator(): MetadataValidator<ManualMetadata> {
+		return manualMetadataValidator;
 	}
 
 	async build(): Promise<void> {
 		const workPackageNames = await this.getWorkPackageNames();
 		await Promise.all(workPackageNames.map(async(n) => this.buildWorkPackage(n)));
-	}
-
-	private async readMetadata(): Promise<ManualMetadata> {
-		const file = resolvePath(this.srcDir, "manual.json5");
-		return json5.parse(await readFile(file, "utf-8"));
 	}
 
 	private async getWorkPackageNames(): Promise<string[]> {
