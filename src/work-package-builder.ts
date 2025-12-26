@@ -1,4 +1,4 @@
-import {mkdir, readFile, writeFile} from "node:fs/promises";
+import {mkdir, writeFile} from "node:fs/promises";
 import {resolve as resolvePath} from "node:path";
 
 import handlebars, {TemplateDelegate} from "handlebars";
@@ -7,6 +7,7 @@ import rehypeParse from "rehype-parse";
 import rehypeStringify from "rehype-stringify";
 import {unified} from "unified";
 
+import {FrontMatterRemover} from "./front-mattter-remover.js";
 import {MetadataSourceSpec} from "./metadata-source.js";
 import {MetadataSubject} from "./metadata-subject.js";
 import {MetadataValidator} from "./metadata-validator.js";
@@ -55,7 +56,11 @@ export class WorkPackageBuilder extends MetadataSubject<WorkPackageMetadata> {
 	}
 
 	get metadataSources(): MetadataSourceSpec[] {
-		return [resolvePath(this.srcDir, `${this.name}.json5`)];
+		return [
+			{file: resolvePath(this.srcDir, `${this.name}.hbs`), isFrontMatter: true},
+			resolvePath(this.srcDir, `${this.name}.json5`),
+			resolvePath(this.srcDir, `${this.name}.json`),
+		];
 	}
 
 	get metadataValidator(): MetadataValidator<WorkPackageMetadata> {
@@ -95,7 +100,7 @@ export class WorkPackageBuilder extends MetadataSubject<WorkPackageMetadata> {
 		});
 
 		const file = resolvePath(this.srcDir, `${this.name}.hbs`);
-		return hbs.compile(await readFile(file, "utf-8"));
+		return hbs.compile(await FrontMatterRemover.forFile(file).read());
 	}
 
 	private async writeOutput(html: string): Promise<void> {
