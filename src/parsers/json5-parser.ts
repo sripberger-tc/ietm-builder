@@ -4,7 +4,7 @@ import {Parser} from "../metadata-parser.js";
 
 
 export class Json5Parser implements Parser {
-	parse(str: string): any {
+	parse(str: string): unknown {
 		return json5.parse(str);
 	}
 }

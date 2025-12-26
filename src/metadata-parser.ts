@@ -5,7 +5,7 @@ import {Json5Parser} from "./parsers/json5-parser.js";
 
 
 export interface Parser {
-	parse(str: string): any;
+	parse(str: string): unknown;
 }
 
 export class MetadataParser {
@@ -32,7 +32,7 @@ export class MetadataParser {
 		return new MetadataParser(parser);
 	}
 
-	parse(str: string): any {
+	parse(str: string): unknown {
 		try {
 			return this.parser.parse(str);
 		} catch (err) {
