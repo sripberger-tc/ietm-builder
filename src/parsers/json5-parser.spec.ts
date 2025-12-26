@@ -5,7 +5,7 @@ import sinon from "sinon";
 import {Json5Parser} from "./json5-parser.js";
 
 
-describe("JsonParser", () => {
+describe("Json5Parser", () => {
 	it("parses the provided string with JSON5.parse", () => {
 		const str = "{foo: \"bar\"}";
 		const parseSpy = sinon.spy(json5, "parse");

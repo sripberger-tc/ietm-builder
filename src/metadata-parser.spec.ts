@@ -5,6 +5,7 @@ import VError from "verror"; // eslint-disable-line @typescript-eslint/naming-co
 import {MetadataParser, Parser} from "./metadata-parser.js";
 import {JsonParser} from "./parsers/json-parser.js";
 import {Json5Parser} from "./parsers/json5-parser.js";
+import {YamlParser} from "./parsers/yaml-parser.js";
 
 
 class FooParser implements Parser {
@@ -21,6 +22,10 @@ describe("MetadataParser", () => {
 
 		it("uses Json5Parser for json5", () => {
 			expect(MetadataParser.forFormat("json5").parser).to.instanceOf(Json5Parser);
+		});
+
+		it("uses YamlParser for yaml", () => {
+			expect(MetadataParser.forFormat("yaml").parser).to.instanceOf(YamlParser);
 		});
 
 		it("throws for unknown formats", () => {

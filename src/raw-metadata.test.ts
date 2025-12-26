@@ -40,6 +40,17 @@ describe("RawMetadata", () => {
 		expect(await RawMetadata.parseFrontMatter(frontMatterFile)).to.deep.equal({baz: "qux"});
 	});
 
+	it("parses yaml metadata", async() => {
+		const jsonFile = joinPath(testDir, "file.yaml");
+		await writeFile(jsonFile, "foo: bar");
+
+		const frontMatterFile = joinPath(testDir, "file");
+		await writeFile(frontMatterFile, "---yaml\nbaz: qux\n---\nother contents");
+
+		expect(await RawMetadata.parseFile(jsonFile)).to.deep.equal({foo: "bar"});
+		expect(await RawMetadata.parseFrontMatter(frontMatterFile)).to.deep.equal({baz: "qux"});
+	});
+
 	it("returns undefined for non-existing metadata", async() => {
 		const nonExistingFile = joinPath(testDir, "non-existing");
 

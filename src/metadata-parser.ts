@@ -2,6 +2,7 @@ import VError from "verror"; // eslint-disable-line @typescript-eslint/naming-co
 
 import {JsonParser} from "./parsers/json-parser.js";
 import {Json5Parser} from "./parsers/json5-parser.js";
+import {YamlParser} from "./parsers/yaml-parser.js";
 
 
 export interface Parser {
@@ -23,6 +24,9 @@ export class MetadataParser {
 				break;
 			case "json5":
 				parser = new Json5Parser();
+				break;
+			case "yaml":
+				parser = new YamlParser();
 				break;
 			default:
 				throw new VError({
