@@ -2,10 +2,11 @@ import {EventEmitter} from "node:events";
 import {Interface as ReadLineInterface} from "node:readline";
 
 import {expect} from "chai";
-import sinon, {SinonSpy, SinonStub} from "sinon";
+import sinon, {SinonSpy} from "sinon";
 
 import {FileOps} from "./file-ops.js";
-import {FrontMatterReader, LineReaderError, LineReaderEvents} from "./front-matter-reader.js";
+import {FrontMatterReader} from "./front-matter-reader.js";
+import {LineReaderError, LineReaderEvents} from "./line-reader.js";
 
 
 class TestLineReader extends EventEmitter<LineReaderEvents> {
@@ -25,13 +26,13 @@ describe("FrontMatterReader", () => {
 
 	describe("#read", () => {
 		let lineReader: TestLineReader;
-		let closeSpy: SinonStub;
+		let closeSpy: SinonSpy;
 		let emitSpy: SinonSpy;
 		let reader: FrontMatterReader;
 
 		beforeEach(() => {
 			lineReader = new TestLineReader();
-			closeSpy = sinon.stub(lineReader, "close");
+			closeSpy = sinon.spy(lineReader, "close");
 			emitSpy = sinon.spy(lineReader, "emit");
 
 			reader = new FrontMatterReader(lineReader);
