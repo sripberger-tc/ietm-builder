@@ -5,7 +5,7 @@ import {RawMetadata} from "./raw-metadata.js";
 export class MetadataSourceList {
 	sources: MetadataSource[];
 
-	constructor(sources: MetadataSource[]) {
+	constructor(sources: MetadataSource[] = []) {
 		this.sources = sources;
 	}
 

@@ -4,18 +4,18 @@ import sinon, {SinonStub, SinonStubbedInstance} from "sinon";
 import VError from "verror"; // eslint-disable-line @typescript-eslint/naming-convention
 
 import {MetadataValidator, ajvWrapper} from "./metadata-validator.js";
-import {fooSchema, Foo} from "./test-utils/foo-schema.js";
+import {fooMetadataSchema, FooMetadata} from "./test-utils/foo-validator.js";
 
 
 describe("MetadataValidator", () => {
-	let validator: MetadataValidator<Foo>;
+	let validator: MetadataValidator<FooMetadata>;
 
 	beforeEach(() => {
-		validator = new MetadataValidator(fooSchema);
+		validator = new MetadataValidator(fooMetadataSchema);
 	});
 
 	it("stores the provided schema", () => {
-		expect(validator.schema).to.equal(fooSchema);
+		expect(validator.schema).to.equal(fooMetadataSchema);
 	});
 
 	describe("#validate", () => {
