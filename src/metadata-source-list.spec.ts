@@ -1,64 +1,63 @@
 import {expect} from "chai";
-import sinon, {SinonStubbedInstance} from "sinon";
+import sinon, {SinonStub} from "sinon";
 
 import {MetadataSourceList} from "./metadata-source-list.js";
-import {MetadataSource} from "./metadata-source.js";
 import {RawMetadata} from "./raw-metadata.js";
 
 
 describe("MetadataSourceList", () => {
-	describe("::fromSpecs", () => {
-		it("maps provided specs into an instance", () => {
-			const fooSource = new MetadataSource("foo");
-			const barSource = new MetadataSource("bar");
-			sinon.stub(MetadataSource, "fromSpec")
-				.withArgs("foo").returns(fooSource)
-				.withArgs("bar").returns(barSource);
+	let rawFromFile: SinonStub;
+	let rawFromFrontMatter: SinonStub;
 
-			expect(MetadataSourceList.fromSpecs(["foo", "bar"]).sources).to.deep.equal([
-				fooSource,
-				barSource,
-			]);
-		});
+	beforeEach(() => {
+		rawFromFile = sinon.stub(RawMetadata, "fromFile").resolves();
+		rawFromFrontMatter = sinon.stub(RawMetadata, "fromFrontMatter").resolves();
 	});
 
-	describe("#readFirst", () => {
-		let foo: SinonStubbedInstance<MetadataSource>;
-		let bar: SinonStubbedInstance<MetadataSource>;
-		let baz: SinonStubbedInstance<MetadataSource>;
-		let bazRaw: RawMetadata;
-		let list: MetadataSourceList;
+	it("reads from each source in the list, relative to the provided directory", async() => {
+		const list = MetadataSourceList.create("/path/to/some/dir", [
+			"some-file",
+			"../other-file",
+			"subdir/yet-another-file",
+			"/some/other/dir/with/another-file",
+			{file: "front-matter-file", isFrontMatter: true},
+			{file: "../other-front-matter-file", isFrontMatter: true},
+		]);
 
-		beforeEach(() => {
-			foo = sinon.createStubInstance(MetadataSource);
-			foo.read.resolves();
+		await list.readFirst();
 
-			bar = sinon.createStubInstance(MetadataSource);
-			bar.read.resolves();
+		expect(rawFromFile.args).to.deep.equal([
+			["/path/to/some/dir/some-file"],
+			["/path/to/some/other-file"],
+			["/path/to/some/dir/subdir/yet-another-file"],
+			["/some/other/dir/with/another-file"],
+		]);
+		expect(rawFromFrontMatter.args).to.deep.equal([
+			["/path/to/some/dir/front-matter-file"],
+			["/path/to/some/other-front-matter-file"],
+		]);
+	});
 
-			baz = sinon.createStubInstance(MetadataSource);
-			bazRaw = new RawMetadata("baz format", "baz contents");
-			baz.read.resolves(bazRaw);
+	it("resolves with the first successful read", async() => {
+		const list = MetadataSourceList.create("/path/to/some/dir", ["foo", "bar", "baz"]);
+		const bazRaw = new RawMetadata("baz format", "baz contents");
+		rawFromFile.withArgs("/path/to/some/dir/baz").resolves(bazRaw);
 
-			list = new MetadataSourceList([foo, bar, baz]);
-		});
+		expect(await list.readFirst()).to.equal(bazRaw);
+	});
 
-		it("resolves with the first successful read in the list", async() => {
-			expect(await list.readFirst()).to.equal(bazRaw);
-		});
+	it("stops after a successful read", async() => {
+		const list = MetadataSourceList.create("/path/to/some/dir", ["foo", "bar", "baz"]);
+		const barRaw = new RawMetadata("bar format", "bar contents");
+		rawFromFile.withArgs("/path/to/some/dir/bar").resolves(barRaw);
 
-		it("stops after a successful read", async() => {
-			const barRaw = new RawMetadata("bar format", "bar contents");
-			bar.read.resolves(barRaw);
+		expect(await list.readFirst()).to.equal(barRaw);
+		expect(rawFromFile).to.be.calledTwice;
+	});
 
-			expect(await list.readFirst()).to.equal(barRaw);
-			expect(baz.read).to.not.be.called;
-		});
+	it("resolves with undefined if no reads are successful", async() => {
+		const list = MetadataSourceList.create("/path/to/some/dir", ["foo", "bar", "baz"]);
 
-		it("resolves with undefined if no reads are successful", async() => {
-			baz.read.resolves();
-
-			expect(await list.readFirst()).to.be.undefined;
-		});
+		expect(await list.readFirst()).to.be.undefined;
 	});
 });

@@ -9,8 +9,8 @@ export class MetadataSourceList {
 		this.sources = sources;
 	}
 
-	static fromSpecs(specs: MetadataSourceSpec[]): MetadataSourceList {
-		return new MetadataSourceList(specs.map((s) => MetadataSource.fromSpec(s)));
+	static create(dir: string, specs: MetadataSourceSpec[]): MetadataSourceList {
+		return new MetadataSourceList(specs.map((s) => MetadataSource.create(dir, s)));
 	}
 
 	async readFirst(): Promise<RawMetadata | undefined> {

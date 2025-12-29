@@ -39,7 +39,7 @@ export class IetmBuilder extends MetadataSubject<IetmMetadata> {
 	}
 
 	get metadataSources(): MetadataSourceSpec[] {
-		return [resolvePath(this.srcDir, "ietm.json5")];
+		return ["ietm.json5"];
 	}
 
 	get metadataValidator(): MetadataValidator<IetmMetadata> {

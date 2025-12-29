@@ -9,9 +9,13 @@ import {RawMetadata} from "./raw-metadata.js";
 import {FooMetadata, fooValidator} from "./test-utils/foo-validator.js";
 
 
-class FooSubject extends MetadataSubject<FooMetadata> {
+class TestSubject extends MetadataSubject<FooMetadata> {
+	get srcDir(): string {
+		return "/path/to/src/dir";
+	}
+
 	get metadataSources(): MetadataSourceSpec[] {
-		return ["foo.json", "foo.json5"];
+		return ["foo", "bar"];
 	}
 
 	get metadataValidator(): MetadataValidator<FooMetadata> {
@@ -21,23 +25,23 @@ class FooSubject extends MetadataSubject<FooMetadata> {
 
 describe("MetadataSubject", () => {
 	describe("#getMetadata", () => {
-		let subject: FooSubject;
-		let sources: MetadataSourceList;
+		let subject: TestSubject;
+		let sourceList: MetadataSourceList;
 		let raw: RawMetadata;
 		let readFirstStub: SinonStub;
 		let parsed: unknown;
 		let validated: FooMetadata;
 
 		beforeEach(() => {
-			subject = new FooSubject();
+			subject = new TestSubject();
 
-			sources = new MetadataSourceList();
-			sinon.stub(MetadataSourceList, "fromSpecs")
-				.withArgs(["foo.json", "foo.json5"])
-				.returns(sources);
+			sourceList = new MetadataSourceList();
+			sinon.stub(MetadataSourceList, "create")
+				.withArgs("/path/to/src/dir", ["foo", "bar"])
+				.returns(sourceList);
 
 			raw = new RawMetadata("raw format", "raw contents");
-			readFirstStub = sinon.stub(sources, "readFirst").resolves(raw);
+			readFirstStub = sinon.stub(sourceList, "readFirst").resolves(raw);
 
 			parsed = {foo: "bar"};
 			sinon.stub(raw, "parse").returns(parsed);

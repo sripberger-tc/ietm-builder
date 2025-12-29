@@ -57,9 +57,9 @@ export class WorkPackageBuilder extends MetadataSubject<WorkPackageMetadata> {
 
 	get metadataSources(): MetadataSourceSpec[] {
 		return [
-			{file: resolvePath(this.srcDir, `${this.name}.hbs`), isFrontMatter: true},
-			resolvePath(this.srcDir, `${this.name}.json5`),
-			resolvePath(this.srcDir, `${this.name}.json`),
+			{file: `${this.name}.hbs`, isFrontMatter: true},
+			`${this.name}.json5`,
+			`${this.name}.json`,
 		];
 	}
 

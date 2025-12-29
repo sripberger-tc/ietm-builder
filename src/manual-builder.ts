@@ -33,7 +33,7 @@ export class ManualBuilder extends MetadataSubject<ManualMetadata> {
 	}
 
 	get metadataSources(): MetadataSourceSpec[] {
-		return [resolvePath(this.srcDir, "manual.json5")];
+		return ["manual.json5"];
 	}
 
 	get metadataValidator(): MetadataValidator<ManualMetadata> {
