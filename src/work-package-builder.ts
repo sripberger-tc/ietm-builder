@@ -1,7 +1,6 @@
 import {mkdir, writeFile} from "node:fs/promises";
 import {resolve as resolvePath} from "node:path";
 
-import handlebars, {TemplateDelegate} from "handlebars";
 import rehypeFormat from "rehype-format";
 import rehypeParse from "rehype-parse";
 import rehypeStringify from "rehype-stringify";
@@ -17,6 +16,9 @@ import {
 	WorkPackageMetadata,
 	workPackageMetadataValidator,
 } from "./metadata-validators/work-package.js";
+import {TemplateCollection} from "./template-collection.js";
+import {TemplateFunction} from "./template-environment.js";
+import {WorkPackageCompiler} from "./work-package-compiler.js";
 
 
 export interface WorkPackageBuilderManual {
@@ -27,8 +29,8 @@ export interface WorkPackageBuilderManual {
 
 export interface WorkPackageBuilderIetm {
 	getMetadata(): Promise<IetmMetadata>;
-	getPageTemplate(): Promise<TemplateDelegate>;
-	getFigureTemplate(): Promise<TemplateDelegate>;
+	getTemplates(): Promise<TemplateCollection>;
+	getWorkPackageCompiler(): Promise<WorkPackageCompiler>;
 }
 
 export class WorkPackageBuilder extends MetadataSubject<WorkPackageMetadata> {
@@ -70,7 +72,8 @@ export class WorkPackageBuilder extends MetadataSubject<WorkPackageMetadata> {
 	async build(): Promise<void> {
 		const workPackageMetadata = await this.getMetadata();
 		const workPackageTemplate = await this.getTemplate();
-		const pageTemplate = await this.ietm.getPageTemplate();
+		const templates = await this.ietm.getTemplates();
+		const pageTemplate = templates.template("page");
 
 		const pageHtml = pageTemplate({
 			title: workPackageMetadata.title,
@@ -90,17 +93,11 @@ export class WorkPackageBuilder extends MetadataSubject<WorkPackageMetadata> {
 		await this.writeOutput(formattedHtml.toString());
 	}
 
-	private async getTemplate(): Promise<TemplateDelegate> {
-		const hbs = handlebars.create();
-		const figureTemplate = await this.ietm.getFigureTemplate();
-		// eslint-disable-next-line func-names
-		hbs.registerHelper("figure", function(this: WorkPackageMetadata, id: string) {
-			const figure = this.figures?.find((f) => f.id === id);
-			return figureTemplate(figure);
-		});
-
+	private async getTemplate(): Promise<TemplateFunction> {
+		const compiler = await this.ietm.getWorkPackageCompiler();
 		const file = resolvePath(this.srcDir, `${this.name}.hbs`);
-		return hbs.compile(await FrontMatterRemover.forFile(file).read());
+		const templateStr = await FrontMatterRemover.forFile(file).read();
+		return compiler.compile(templateStr);
 	}
 
 	private async writeOutput(html: string): Promise<void> {

@@ -1,25 +1,24 @@
-
 import {readdir} from "node:fs/promises";
 import {resolve as resolvePath} from "node:path";
-
-import {TemplateDelegate} from "handlebars";
 
 import {ManualBuilder} from "./manual-builder.js";
 import {MetadataSource} from "./metadata-source.js";
 import {MetadataSubject} from "./metadata-subject.js";
 import {MetadataValidator} from "./metadata-validator.js";
 import {IetmMetadata, ietmMetadataValidator} from "./metadata-validators/ietm.js";
-import {TemplateManager} from "./template-manager.js";
+import {TemplateCollection} from "./template-collection.js";
+import {WorkPackageCompiler} from "./work-package-compiler.js";
 
 
 export class IetmBuilder extends MetadataSubject<IetmMetadata> {
 	ietmDir: string;
-	templateManager: TemplateManager;
+
+	private _templates?: TemplateCollection;
+	private _workPackageCompiler?: WorkPackageCompiler;
 
 	constructor(ietmDir: string) {
 		super();
 		this.ietmDir = ietmDir;
-		this.templateManager = new TemplateManager(this.templatesDir);
 	}
 
 	get srcDir(): string {
@@ -46,12 +45,19 @@ export class IetmBuilder extends MetadataSubject<IetmMetadata> {
 		return resolvePath(this.ietmDir, "build");
 	}
 
-	async getPageTemplate(): Promise<TemplateDelegate> {
-		return this.templateManager.getPageTemplate();
+	async getTemplates(): Promise<TemplateCollection> {
+		if (!this._templates) {
+			this._templates = await TemplateCollection.fromDir(this.templatesDir);
+		}
+		return this._templates;
 	}
 
-	async getFigureTemplate(): Promise<TemplateDelegate> {
-		return this.templateManager.getFigureTemplate();
+	async getWorkPackageCompiler(): Promise<WorkPackageCompiler> {
+		if (!this._workPackageCompiler) {
+			const templates = await this.getTemplates();
+			this._workPackageCompiler = WorkPackageCompiler.createWithHelpers(templates);
+		}
+		return this._workPackageCompiler;
 	}
 
 	async build(): Promise<void> {
