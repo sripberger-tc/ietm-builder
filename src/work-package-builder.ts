@@ -47,14 +47,6 @@ export class WorkPackageBuilder extends MetadataSubject<WorkPackageMetadata> {
 		return this.manual.srcDir;
 	}
 
-	get outputDir(): string {
-		return this.manual.outputDir;
-	}
-
-	get outputFile(): string {
-		return resolvePath(this.outputDir, `${this.name}.html`);
-	}
-
 	get metadataSources(): MetadataSource[] {
 		return [
 			{file: `${this.name}.hbs`, isFrontMatter: true},
@@ -65,6 +57,14 @@ export class WorkPackageBuilder extends MetadataSubject<WorkPackageMetadata> {
 
 	get metadataValidator(): MetadataValidator<WorkPackageMetadata> {
 		return workPackageMetadataValidator;
+	}
+
+	get outputDir(): string {
+		return this.manual.outputDir;
+	}
+
+	get outputFile(): string {
+		return resolvePath(this.outputDir, `${this.name}.html`);
 	}
 
 	async build(): Promise<void> {

@@ -26,6 +26,14 @@ export class IetmBuilder extends MetadataSubject<IetmMetadata> {
 		return resolvePath(this.ietmDir, "src");
 	}
 
+	get metadataSources(): MetadataSource[] {
+		return ["ietm.json5"];
+	}
+
+	get metadataValidator(): MetadataValidator<IetmMetadata> {
+		return ietmMetadataValidator;
+	}
+
 	get templatesDir(): string {
 		return resolvePath(this.srcDir, "templates");
 	}
@@ -36,14 +44,6 @@ export class IetmBuilder extends MetadataSubject<IetmMetadata> {
 
 	get outputDir(): string {
 		return resolvePath(this.ietmDir, "build");
-	}
-
-	get metadataSources(): MetadataSource[] {
-		return ["ietm.json5"];
-	}
-
-	get metadataValidator(): MetadataValidator<IetmMetadata> {
-		return ietmMetadataValidator;
 	}
 
 	async getPageTemplate(): Promise<TemplateDelegate> {

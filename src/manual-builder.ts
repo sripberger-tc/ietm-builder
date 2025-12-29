@@ -28,16 +28,16 @@ export class ManualBuilder extends MetadataSubject<ManualMetadata> {
 		return resolvePath(this.ietm.manualsDir, this.name);
 	}
 
-	get outputDir(): string {
-		return resolvePath(this.ietm.outputDir, this.name);
-	}
-
 	get metadataSources(): MetadataSource[] {
 		return ["manual.json5"];
 	}
 
 	get metadataValidator(): MetadataValidator<ManualMetadata> {
 		return manualMetadataValidator;
+	}
+
+	get outputDir(): string {
+		return resolvePath(this.ietm.outputDir, this.name);
 	}
 
 	async build(): Promise<void> {
