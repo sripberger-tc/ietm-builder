@@ -28,7 +28,7 @@ describe("MetadataSubject", () => {
 		let subject: TestSubject;
 		let sourceList: MetadataFileList;
 		let raw: RawMetadata;
-		let readFirstStub: SinonStub;
+		let readStub: SinonStub;
 		let parsed: unknown;
 		let validated: FooMetadata;
 
@@ -41,7 +41,7 @@ describe("MetadataSubject", () => {
 				.returns(sourceList);
 
 			raw = new RawMetadata("raw format", "raw contents");
-			readFirstStub = sinon.stub(sourceList, "readFirst").resolves(raw);
+			readStub = sinon.stub(sourceList, "read").resolves(raw);
 
 			parsed = {foo: "bar"};
 			sinon.stub(raw, "parse").returns(parsed);
@@ -50,20 +50,20 @@ describe("MetadataSubject", () => {
 			sinon.stub(fooValidator, "validate").withArgs(parsed).returns(validated);
 		});
 
-		it("fetches validated metadata from the first found source", async() => {
+		it("fetches and validates metadata from the first found source", async() => {
 			expect(await subject.getMetadata()).to.equal(validated);
 		});
 
-		it("does not re-fetch on subsquent calls", async() => {
+		it("does not re-fetch on subsequent calls", async() => {
 			await subject.getMetadata();
 
 			expect(await subject.getMetadata()).to.equal(validated);
 
-			expect(readFirstStub).to.be.calledOnce;
+			expect(readStub).to.be.calledOnce;
 		});
 
 		it("rejects if no metadata sources are found", async() => {
-			readFirstStub.resolves();
+			readStub.resolves();
 
 			await subject.getMetadata().then(() => {
 				throw new Error("Promise should have rejected");

@@ -14,7 +14,7 @@ export class MetadataFileList {
 		return new MetadataFileList(sources.map((s) => MetadataFile.create(dir, s)));
 	}
 
-	async readFirst(): Promise<RawMetadata | undefined> {
+	async read(): Promise<RawMetadata | undefined> {
 		for (const source of this.files) {
 			const raw = await source.read(); // eslint-disable-line no-await-in-loop
 			if (raw) return raw;

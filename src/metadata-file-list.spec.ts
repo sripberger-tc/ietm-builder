@@ -24,7 +24,7 @@ describe("MetadataSourceList", () => {
 			{file: "../other-front-matter-file", isFrontMatter: true},
 		]);
 
-		await list.readFirst();
+		await list.read();
 
 		expect(rawFromFile.args).to.deep.equal([
 			["/path/to/some/dir/some-file"],
@@ -43,7 +43,7 @@ describe("MetadataSourceList", () => {
 		const bazRaw = new RawMetadata("baz format", "baz contents");
 		rawFromFile.withArgs("/path/to/some/dir/baz").resolves(bazRaw);
 
-		expect(await list.readFirst()).to.equal(bazRaw);
+		expect(await list.read()).to.equal(bazRaw);
 	});
 
 	it("stops after a successful read", async() => {
@@ -51,13 +51,13 @@ describe("MetadataSourceList", () => {
 		const barRaw = new RawMetadata("bar format", "bar contents");
 		rawFromFile.withArgs("/path/to/some/dir/bar").resolves(barRaw);
 
-		expect(await list.readFirst()).to.equal(barRaw);
+		expect(await list.read()).to.equal(barRaw);
 		expect(rawFromFile).to.be.calledTwice;
 	});
 
 	it("resolves with undefined if no reads are successful", async() => {
 		const list = MetadataFileList.create("/path/to/some/dir", ["foo", "bar", "baz"]);
 
-		expect(await list.readFirst()).to.be.undefined;
+		expect(await list.read()).to.be.undefined;
 	});
 });

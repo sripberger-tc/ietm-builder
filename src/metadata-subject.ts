@@ -18,7 +18,7 @@ export abstract class MetadataSubject<T> {
 	}
 
 	private async readMetadata(): Promise<T> {
-		const raw = await MetadataFileList.create(this.srcDir, this.metadataSources).readFirst();
+		const raw = await MetadataFileList.create(this.srcDir, this.metadataSources).read();
 		if (!raw) throw new VError({name: "metadata_not_found"}, "Metadata not found");
 		return this.metadataValidator.validate(raw.parse());
 	}
