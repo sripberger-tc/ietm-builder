@@ -1,7 +1,7 @@
 import {expect} from "chai";
 import sinon, {SinonStub} from "sinon";
 
-import {MetadataSourceList} from "./metadata-source-list.js";
+import {MetadataFileList} from "./metadata-file-list.js";
 import {RawMetadata} from "./raw-metadata.js";
 
 
@@ -15,7 +15,7 @@ describe("MetadataSourceList", () => {
 	});
 
 	it("reads from each source in the list, relative to the provided directory", async() => {
-		const list = MetadataSourceList.create("/path/to/some/dir", [
+		const list = MetadataFileList.create("/path/to/some/dir", [
 			"some-file",
 			"../other-file",
 			"subdir/yet-another-file",
@@ -39,7 +39,7 @@ describe("MetadataSourceList", () => {
 	});
 
 	it("resolves with the first successful read", async() => {
-		const list = MetadataSourceList.create("/path/to/some/dir", ["foo", "bar", "baz"]);
+		const list = MetadataFileList.create("/path/to/some/dir", ["foo", "bar", "baz"]);
 		const bazRaw = new RawMetadata("baz format", "baz contents");
 		rawFromFile.withArgs("/path/to/some/dir/baz").resolves(bazRaw);
 
@@ -47,7 +47,7 @@ describe("MetadataSourceList", () => {
 	});
 
 	it("stops after a successful read", async() => {
-		const list = MetadataSourceList.create("/path/to/some/dir", ["foo", "bar", "baz"]);
+		const list = MetadataFileList.create("/path/to/some/dir", ["foo", "bar", "baz"]);
 		const barRaw = new RawMetadata("bar format", "bar contents");
 		rawFromFile.withArgs("/path/to/some/dir/bar").resolves(barRaw);
 
@@ -56,7 +56,7 @@ describe("MetadataSourceList", () => {
 	});
 
 	it("resolves with undefined if no reads are successful", async() => {
-		const list = MetadataSourceList.create("/path/to/some/dir", ["foo", "bar", "baz"]);
+		const list = MetadataFileList.create("/path/to/some/dir", ["foo", "bar", "baz"]);
 
 		expect(await list.readFirst()).to.be.undefined;
 	});

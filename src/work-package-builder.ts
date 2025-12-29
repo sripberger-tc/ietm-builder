@@ -8,7 +8,7 @@ import rehypeStringify from "rehype-stringify";
 import {unified} from "unified";
 
 import {FrontMatterRemover} from "./front-mattter-remover.js";
-import {MetadataSourceSpec} from "./metadata-source.js";
+import {MetadataSource} from "./metadata-source.js";
 import {MetadataSubject} from "./metadata-subject.js";
 import {MetadataValidator} from "./metadata-validator.js";
 import {IetmMetadata} from "./metadata-validators/ietm.js";
@@ -55,7 +55,7 @@ export class WorkPackageBuilder extends MetadataSubject<WorkPackageMetadata> {
 		return resolvePath(this.outputDir, `${this.name}.html`);
 	}
 
-	get metadataSources(): MetadataSourceSpec[] {
+	get metadataSources(): MetadataSource[] {
 		return [
 			{file: `${this.name}.hbs`, isFrontMatter: true},
 			`${this.name}.json5`,

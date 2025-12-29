@@ -5,7 +5,7 @@ import {resolve as resolvePath} from "node:path";
 import {TemplateDelegate} from "handlebars";
 
 import {ManualBuilder} from "./manual-builder.js";
-import {MetadataSourceSpec} from "./metadata-source.js";
+import {MetadataSource} from "./metadata-source.js";
 import {MetadataSubject} from "./metadata-subject.js";
 import {MetadataValidator} from "./metadata-validator.js";
 import {IetmMetadata, ietmMetadataValidator} from "./metadata-validators/ietm.js";
@@ -38,7 +38,7 @@ export class IetmBuilder extends MetadataSubject<IetmMetadata> {
 		return resolvePath(this.ietmDir, "build");
 	}
 
-	get metadataSources(): MetadataSourceSpec[] {
+	get metadataSources(): MetadataSource[] {
 		return ["ietm.json5"];
 	}
 

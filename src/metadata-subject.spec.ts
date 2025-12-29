@@ -1,8 +1,8 @@
 import {expect} from "chai";
 import sinon, {SinonStub} from "sinon";
 
-import {MetadataSourceList} from "./metadata-source-list.js";
-import {MetadataSourceSpec} from "./metadata-source.js";
+import {MetadataFileList} from "./metadata-file-list.js";
+import {MetadataSource} from "./metadata-source.js";
 import {MetadataSubject} from "./metadata-subject.js";
 import {MetadataValidator} from "./metadata-validator.js";
 import {RawMetadata} from "./raw-metadata.js";
@@ -14,7 +14,7 @@ class TestSubject extends MetadataSubject<FooMetadata> {
 		return "/path/to/src/dir";
 	}
 
-	get metadataSources(): MetadataSourceSpec[] {
+	get metadataSources(): MetadataSource[] {
 		return ["foo", "bar"];
 	}
 
@@ -26,7 +26,7 @@ class TestSubject extends MetadataSubject<FooMetadata> {
 describe("MetadataSubject", () => {
 	describe("#getMetadata", () => {
 		let subject: TestSubject;
-		let sourceList: MetadataSourceList;
+		let sourceList: MetadataFileList;
 		let raw: RawMetadata;
 		let readFirstStub: SinonStub;
 		let parsed: unknown;
@@ -35,8 +35,8 @@ describe("MetadataSubject", () => {
 		beforeEach(() => {
 			subject = new TestSubject();
 
-			sourceList = new MetadataSourceList();
-			sinon.stub(MetadataSourceList, "create")
+			sourceList = new MetadataFileList();
+			sinon.stub(MetadataFileList, "create")
 				.withArgs("/path/to/src/dir", ["foo", "bar"])
 				.returns(sourceList);
 

@@ -1,7 +1,7 @@
 import {readdir} from "fs/promises";
 import {resolve as resolvePath, basename} from "node:path";
 
-import {MetadataSourceSpec} from "./metadata-source.js";
+import {MetadataSource} from "./metadata-source.js";
 import {MetadataSubject} from "./metadata-subject.js";
 import {MetadataValidator} from "./metadata-validator.js";
 import {ManualMetadata, manualMetadataValidator} from "./metadata-validators/manual.js";
@@ -32,7 +32,7 @@ export class ManualBuilder extends MetadataSubject<ManualMetadata> {
 		return resolvePath(this.ietm.outputDir, this.name);
 	}
 
-	get metadataSources(): MetadataSourceSpec[] {
+	get metadataSources(): MetadataSource[] {
 		return ["manual.json5"];
 	}
 
