@@ -4,7 +4,7 @@
 		"fileName": "coverage.html"
 	},
 	"checkers": ["typescript"],
-	"buildCommand": "npm run build:mjs",
+	"buildCommand": "npm run build",
 	"mutate": [
 		"src/**/*.ts",
 		"!src/**/*.spec.ts",
@@ -14,7 +14,7 @@
 	"testRunner": "mocha",
 	"mochaOptions": {
 		"config": ".mocharc-unit.yaml",
-		"spec": ["dist/mjs/**/*.spec.js"]
+		"spec": ["dist/**/*.spec.js"]
 	},
 	"warnings": {
 		"slow": false

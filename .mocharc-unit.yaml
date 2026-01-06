@@ -3,5 +3,5 @@ reporter: dot
 require:
   - source-map-support/register
 file:
-  - dist/mjs/test-utils/setup/all.js
-  - dist/mjs/test-utils/setup/unit.js
+  - dist/test-utils/setup/all.js
+  - dist/test-utils/setup/unit.js
