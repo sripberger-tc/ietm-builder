@@ -21,24 +21,24 @@ import {TemplateFunction} from "./template-environment.js";
 import {WorkPackageCompiler} from "./work-package-compiler.js";
 
 
-export interface WorkPackageBuilderManual {
+export interface WorkPackageManual {
 	srcDir: string;
 	outputDir: string;
 	getMetadata(): Promise<ManualMetadata>;
 }
 
-export interface WorkPackageBuilderIetm {
+export interface WorkPackageIetm {
 	getMetadata(): Promise<IetmMetadata>;
 	getTemplates(): Promise<TemplateCollection>;
 	getWorkPackageCompiler(): Promise<WorkPackageCompiler>;
 }
 
-export class WorkPackageBuilder extends MetadataSubject<WorkPackageMetadata> {
+export class WorkPackage extends MetadataSubject<WorkPackageMetadata> {
 	name: string;
-	manual: WorkPackageBuilderManual;
-	ietm: WorkPackageBuilderIetm;
+	manual: WorkPackageManual;
+	ietm: WorkPackageIetm;
 
-	constructor(name: string, manual: WorkPackageBuilderManual, ietm: WorkPackageBuilderIetm) {
+	constructor(name: string, manual: WorkPackageManual, ietm: WorkPackageIetm) {
 		super();
 		this.name = name;
 		this.manual = manual;

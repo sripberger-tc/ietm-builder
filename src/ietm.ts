@@ -1,7 +1,7 @@
 import {readdir} from "node:fs/promises";
 import {resolve as resolvePath} from "node:path";
 
-import {ManualBuilder} from "./manual-builder.js";
+import {Manual} from "./manual.js";
 import {MetadataSource} from "./metadata-source.js";
 import {MetadataSubject} from "./metadata-subject.js";
 import {MetadataValidator} from "./metadata-validator.js";
@@ -10,7 +10,7 @@ import {TemplateCollection} from "./template-collection.js";
 import {WorkPackageCompiler} from "./work-package-compiler.js";
 
 
-export class IetmBuilder extends MetadataSubject<IetmMetadata> {
+export class Ietm extends MetadataSubject<IetmMetadata> {
 	ietmDir: string;
 
 	private _templates?: TemplateCollection;
@@ -74,6 +74,6 @@ export class IetmBuilder extends MetadataSubject<IetmMetadata> {
 	}
 
 	private async buildManual(name: string): Promise<void> {
-		await new ManualBuilder(name, this).build();
+		await new Manual(name, this).build();
 	}
 }

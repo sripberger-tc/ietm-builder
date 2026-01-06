@@ -5,20 +5,20 @@ import {MetadataSource} from "./metadata-source.js";
 import {MetadataSubject} from "./metadata-subject.js";
 import {MetadataValidator} from "./metadata-validator.js";
 import {ManualMetadata, manualMetadataValidator} from "./metadata-validators/manual.js";
-import {WorkPackageBuilder, WorkPackageBuilderIetm} from "./work-package-builder.js";
+import {WorkPackage, WorkPackageIetm} from "./work-package.js";
 
 
-export interface ManualBuilderIetm extends WorkPackageBuilderIetm {
+export interface ManualIetm extends WorkPackageIetm {
 	srcDir: string;
 	manualsDir: string;
 	outputDir: string;
 }
 
-export class ManualBuilder extends MetadataSubject<ManualMetadata> {
-	ietm: ManualBuilderIetm;
+export class Manual extends MetadataSubject<ManualMetadata> {
+	ietm: ManualIetm;
 	name: string;
 
-	constructor(name: string, ietm: ManualBuilderIetm) {
+	constructor(name: string, ietm: ManualIetm) {
 		super();
 		this.name = name;
 		this.ietm = ietm;
@@ -53,6 +53,6 @@ export class ManualBuilder extends MetadataSubject<ManualMetadata> {
 	}
 
 	private async buildWorkPackage(name: string): Promise<void> {
-		await new WorkPackageBuilder(name, this, this.ietm).build();
+		await new WorkPackage(name, this, this.ietm).build();
 	}
 }

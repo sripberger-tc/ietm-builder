@@ -3,21 +3,21 @@ import {resolve as resolvePath} from "node:path";
 
 import {expect} from "chai";
 
-import {IetmBuilder} from "./ietm-builder.js";
+import {Ietm} from "./ietm.js";
 import {sampleIetmPath} from "./test-utils/sample-ietm-path.js";
 
 
-describe("IETM Builder", () => {
+describe("Ietm", () => {
 	it("builds the sample ietm", async() => {
-		const builder = new IetmBuilder(await sampleIetmPath());
+		const ietm = new Ietm(await sampleIetmPath());
 
-		await rm(builder.outputDir, {recursive: true, force: true});
+		await rm(ietm.outputDir, {recursive: true, force: true});
 
-		await builder.build();
+		await ietm.build();
 
 		await assertEqualDirs(
-			builder.outputDir,
-			resolvePath(builder.ietmDir, "expected"),
+			ietm.outputDir,
+			resolvePath(ietm.ietmDir, "expected"),
 		);
 	});
 });
