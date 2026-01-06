@@ -16,8 +16,8 @@ import {
 	WorkPackageMetadata,
 	workPackageMetadataValidator,
 } from "./metadata/validators/work-package.js";
-import {TemplateCollection} from "./template-collection.js";
-import {TemplateFunction} from "./template-environment.js";
+import {TemplateCollection} from "./templating/template-collection.js";
+import {TemplateFunction} from "./templating/template-environment.js";
 import {WorkPackageCompiler} from "./work-package-compiler.js";
 
 

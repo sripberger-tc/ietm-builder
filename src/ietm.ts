@@ -6,7 +6,7 @@ import {MetadataSource} from "./metadata/metadata-source.js";
 import {MetadataSubject} from "./metadata/metadata-subject.js";
 import {MetadataValidator} from "./metadata/metadata-validator.js";
 import {IetmMetadata, ietmMetadataValidator} from "./metadata/validators/ietm.js";
-import {TemplateCollection} from "./template-collection.js";
+import {TemplateCollection} from "./templating/template-collection.js";
 import {WorkPackageCompiler} from "./work-package-compiler.js";
 
 

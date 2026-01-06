@@ -1,5 +1,5 @@
-import {TemplateCollection} from "./template-collection.js";
-import {TemplateHelperFunction} from "./template-environment.js";
+import {TemplateCollection} from "./templating/template-collection.js";
+import {TemplateHelperFunction} from "./templating/template-environment.js";
 import {WorkPackageTemplateContext} from "./work-package-compiler.js";
 
 

@@ -1,8 +1,8 @@
 import {expect} from "chai";
 import sinon, {SinonStubbedInstance} from "sinon";
 
-import {TemplateCollection} from "./template-collection.js";
-import {TemplateEnvironment} from "./template-environment.js";
+import {TemplateCollection} from "./templating/template-collection.js";
+import {TemplateEnvironment} from "./templating/template-environment.js";
 import {WorkPackageCompiler} from "./work-package-compiler.js";
 import {WorkPackageHelperFactory} from "./work-package-helper-factory.js";
 

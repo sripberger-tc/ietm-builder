@@ -1,7 +1,7 @@
 import {expect} from "chai";
 import sinon, {SinonStub, SinonStubbedInstance} from "sinon";
 
-import {TemplateCollection} from "./template-collection.js";
+import {TemplateCollection} from "./templating/template-collection.js";
 import {WorkPackageTemplateContext} from "./work-package-compiler.js";
 import {
 	WorkPackageHelperFactory,
