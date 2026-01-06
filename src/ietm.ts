@@ -1,6 +1,7 @@
 import {readdir} from "node:fs/promises";
 import {resolve as resolvePath} from "node:path";
 
+import {HtmlFormatter} from "./html-formatter.js";
 import {Manual} from "./manual.js";
 import {MetadataSource} from "./metadata/metadata-source.js";
 import {MetadataSubject} from "./metadata/metadata-subject.js";
@@ -15,6 +16,7 @@ export class Ietm extends MetadataSubject<IetmMetadata> {
 
 	private _templates?: TemplateCollection;
 	private _workPackageCompiler?: WorkPackageCompiler;
+	private _htmlFormatter?: HtmlFormatter;
 
 	constructor(ietmDir: string) {
 		super();
@@ -47,6 +49,11 @@ export class Ietm extends MetadataSubject<IetmMetadata> {
 
 	get outputDir(): string {
 		return resolvePath(this.ietmDir, "build");
+	}
+
+	get htmlFormatter(): HtmlFormatter {
+		if (!this._htmlFormatter) this._htmlFormatter = HtmlFormatter.create();
+		return this._htmlFormatter;
 	}
 
 	async getTemplates(): Promise<TemplateCollection> {

@@ -1,11 +1,7 @@
 import {mkdir, writeFile} from "node:fs/promises";
 import {resolve as resolvePath} from "node:path";
 
-import rehypeFormat from "rehype-format";
-import rehypeParse from "rehype-parse";
-import rehypeStringify from "rehype-stringify";
-import {unified} from "unified";
-
+import {HtmlFormatter} from "./html-formatter.js";
 import {FrontMatterRemover} from "./metadata/front-mattter-remover.js";
 import {MetadataSource} from "./metadata/metadata-source.js";
 import {MetadataSubject} from "./metadata/metadata-subject.js";
@@ -28,6 +24,7 @@ export interface WorkPackageManual {
 }
 
 export interface WorkPackageIetm {
+	htmlFormatter: HtmlFormatter;
 	getMetadata(): Promise<IetmMetadata>;
 	getTemplates(): Promise<TemplateCollection>;
 	getWorkPackageCompiler(): Promise<WorkPackageCompiler>;
@@ -69,6 +66,10 @@ export class WorkPackage extends MetadataSubject<WorkPackageMetadata> {
 		return resolvePath(this.outputDir, `${this.name}.html`);
 	}
 
+	get htmlFormatter(): HtmlFormatter {
+		return this.ietm.htmlFormatter;
+	}
+
 	async build(): Promise<void> {
 		const workPackageMetadata = await this.getMetadata();
 		const workPackageTemplate = await this.getTemplate();
@@ -84,11 +85,7 @@ export class WorkPackage extends MetadataSubject<WorkPackageMetadata> {
 			}),
 		});
 
-		const formattedHtml = await unified()
-			.use(rehypeParse)
-			.use(rehypeFormat, {indent: "\t"})
-			.use(rehypeStringify)
-			.process(pageHtml);
+		const formattedHtml = await this.htmlFormatter.format(pageHtml);
 
 		await this.writeOutput(formattedHtml.toString());
 	}
