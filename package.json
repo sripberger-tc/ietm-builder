@@ -10,15 +10,6 @@
 		"!dist/**/*.test.js",
 		"!dist/**/test-utils"
 	],
-	"exports": {
-		".": {
-			"import": "./dist/mjs/index.js",
-			"require": "./dist/cjs/index.js",
-			"types": "./dist/types/index.d.ts"
-		}
-	},
-	"main": "./dist/cjs/index.js",
-	"types": "./dist/types/index.d.ts",
 	"scripts": {
 		"lint": "eslint . --ext .ts --cache",
 		"lint-fix": "npm run lint -- --fix",
