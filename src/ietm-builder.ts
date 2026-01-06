@@ -37,6 +37,10 @@ export class IetmBuilder extends MetadataSubject<IetmMetadata> {
 		return resolvePath(this.srcDir, "templates");
 	}
 
+	get helperTemplatesDir(): string {
+		return resolvePath(this.templatesDir, "helpers");
+	}
+
 	get manualsDir(): string {
 		return resolvePath(this.srcDir, "manuals");
 	}
@@ -54,8 +58,8 @@ export class IetmBuilder extends MetadataSubject<IetmMetadata> {
 
 	async getWorkPackageCompiler(): Promise<WorkPackageCompiler> {
 		if (!this._workPackageCompiler) {
-			const templates = await this.getTemplates();
-			this._workPackageCompiler = WorkPackageCompiler.createWithHelpers(templates);
+			const helperTemplates = await TemplateCollection.fromDir(this.helperTemplatesDir);
+			this._workPackageCompiler = WorkPackageCompiler.createWithHelpers(helperTemplates);
 		}
 		return this._workPackageCompiler;
 	}
