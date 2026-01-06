@@ -2,10 +2,10 @@ import {readdir} from "node:fs/promises";
 import {resolve as resolvePath} from "node:path";
 
 import {Manual} from "./manual.js";
-import {MetadataSource} from "./metadata-source.js";
-import {MetadataSubject} from "./metadata-subject.js";
-import {MetadataValidator} from "./metadata-validator.js";
-import {IetmMetadata, ietmMetadataValidator} from "./metadata-validators/ietm.js";
+import {MetadataSource} from "./metadata/metadata-source.js";
+import {MetadataSubject} from "./metadata/metadata-subject.js";
+import {MetadataValidator} from "./metadata/metadata-validator.js";
+import {IetmMetadata, ietmMetadataValidator} from "./metadata/validators/ietm.js";
 import {TemplateCollection} from "./template-collection.js";
 import {WorkPackageCompiler} from "./work-package-compiler.js";
 

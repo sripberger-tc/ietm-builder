@@ -4,7 +4,8 @@ import {Interface as ReadLineInterface} from "node:readline";
 import {expect} from "chai";
 import sinon from "sinon";
 
-import {FileOps} from "./file-ops.js";
+import {FileOps} from "../file-ops.js";
+
 import {FrontMatterRemover} from "./front-mattter-remover.js";
 import {LineReaderError, LineReaderEvents} from "./line-reader.js";
 

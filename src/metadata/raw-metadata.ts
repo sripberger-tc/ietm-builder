@@ -1,6 +1,7 @@
 import {extname} from "node:path";
 
-import {FileOps} from "./file-ops.js";
+import {FileOps} from "../file-ops.js";
+
 import {FrontMatterReader} from "./front-matter-reader.js";
 import {MetadataParser} from "./metadata-parser.js";
 

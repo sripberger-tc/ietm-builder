@@ -1,4 +1,5 @@
-import {FileOps} from "./file-ops.js";
+import {FileOps} from "../file-ops.js";
+
 import {LineReaderError, LineReader} from "./line-reader.js";
 
 

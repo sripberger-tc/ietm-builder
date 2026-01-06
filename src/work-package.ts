@@ -6,16 +6,16 @@ import rehypeParse from "rehype-parse";
 import rehypeStringify from "rehype-stringify";
 import {unified} from "unified";
 
-import {FrontMatterRemover} from "./front-mattter-remover.js";
-import {MetadataSource} from "./metadata-source.js";
-import {MetadataSubject} from "./metadata-subject.js";
-import {MetadataValidator} from "./metadata-validator.js";
-import {IetmMetadata} from "./metadata-validators/ietm.js";
-import {ManualMetadata} from "./metadata-validators/manual.js";
+import {FrontMatterRemover} from "./metadata/front-mattter-remover.js";
+import {MetadataSource} from "./metadata/metadata-source.js";
+import {MetadataSubject} from "./metadata/metadata-subject.js";
+import {MetadataValidator} from "./metadata/metadata-validator.js";
+import {IetmMetadata} from "./metadata/validators/ietm.js";
+import {ManualMetadata} from "./metadata/validators/manual.js";
 import {
 	WorkPackageMetadata,
 	workPackageMetadataValidator,
-} from "./metadata-validators/work-package.js";
+} from "./metadata/validators/work-package.js";
 import {TemplateCollection} from "./template-collection.js";
 import {TemplateFunction} from "./template-environment.js";
 import {WorkPackageCompiler} from "./work-package-compiler.js";

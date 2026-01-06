@@ -5,7 +5,7 @@ import {MetadataFileList} from "./metadata-file-list.js";
 import {RawMetadata} from "./raw-metadata.js";
 
 
-describe("MetadataSourceList", () => {
+describe("MetadataFileList", () => {
 	let rawFromFile: SinonStub;
 	let rawFromFrontMatter: SinonStub;
 
@@ -14,7 +14,7 @@ describe("MetadataSourceList", () => {
 		rawFromFrontMatter = sinon.stub(RawMetadata, "fromFrontMatter").resolves();
 	});
 
-	it("reads from each source in the list, relative to the provided directory", async() => {
+	it("reads from each file in the list, relative to the provided directory", async() => {
 		const list = MetadataFileList.create("/path/to/some/dir", [
 			"some-file",
 			"../other-file",

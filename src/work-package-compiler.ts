@@ -1,6 +1,6 @@
-import {IetmMetadata} from "./metadata-validators/ietm.js";
-import {ManualMetadata} from "./metadata-validators/manual.js";
-import {WorkPackageMetadata} from "./metadata-validators/work-package.js";
+import {IetmMetadata} from "./metadata/validators/ietm.js";
+import {ManualMetadata} from "./metadata/validators/manual.js";
+import {WorkPackageMetadata} from "./metadata/validators/work-package.js";
 import {TemplateCollection} from "./template-collection.js";
 import {TemplateEnvironment, TemplateFunction} from "./template-environment.js";
 import {WorkPackageHelperFactory, workPackageHelperNames} from "./work-package-helper-factory.js";
