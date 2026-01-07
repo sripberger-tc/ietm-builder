@@ -1,6 +1,4 @@
-import {FileOps} from "../file-ops.js";
-
-import {LineReaderError, LineReader} from "./line-reader.js";
+import {FileOps, LineReader, LineReaderError} from "./file-ops.js";
 
 
 type FrontMatterRemoverState = "ready" | "skipping" | "reading";

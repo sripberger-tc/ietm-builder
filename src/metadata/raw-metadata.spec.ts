@@ -1,8 +1,7 @@
 import {expect} from "chai";
 import sinon from "sinon";
 
-import {FileOps} from "../file-ops.js";
-
+import {FileOps} from "./file-ops.js";
 import {FrontMatterReader} from "./front-matter-reader.js";
 import {MetadataParser} from "./metadata-parser.js";
 import {RawMetadata} from "./raw-metadata.js";

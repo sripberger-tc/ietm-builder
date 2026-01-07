@@ -1,7 +1,23 @@
+import {EventEmitter} from "node:events";
 import {createReadStream} from "node:fs";
 import {readFile} from "node:fs/promises";
 import readLine from "node:readline";
 import {Readable} from "node:stream";
+
+
+export interface LineReaderError extends Error {
+	code?: string;
+}
+
+export interface LineReaderEvents {
+	line: [string],
+	error: [LineReaderError],
+	close: [],
+}
+
+export interface LineReader extends EventEmitter<LineReaderEvents> {
+	close(): void;
+}
 
 // eslint-disable-next-line @typescript-eslint/no-extraneous-class
 export abstract class FileOps {
@@ -23,10 +39,10 @@ export abstract class FileOps {
 		return createReadStream(file);
 	}
 
-	static createLineReader(file: string): readLine.Interface {
+	static createLineReader(file: string): LineReader {
 		return readLine.createInterface({
 			input: this.createReadStream(file),
 			crlfDelay: Infinity,
-		});
+		}) as unknown as LineReader;
 	}
 }
