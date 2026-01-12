@@ -1,5 +1,8 @@
 {
-	"watch": "src",
-	"ext": "ts",
+	"watch": [
+		"src",
+		"sample-ietm"
+	],
+	"ext": "ts,hbs,json,json5,yaml",
 	"quiet": true
 }
