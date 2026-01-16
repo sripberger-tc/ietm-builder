@@ -1,7 +1,7 @@
 import {Ajv, ValidateFunction} from "ajv";
 import {expect} from "chai";
 import sinon, {SinonStub, SinonStubbedInstance} from "sinon";
-import VError from "verror"; // eslint-disable-line @typescript-eslint/naming-convention
+import VError from "verror";
 
 import {MetadataValidator, ajvWrapper} from "./metadata-validator.js";
 import {fooMetadataSchema, FooMetadata} from "./test-utils/foo-validator.js";

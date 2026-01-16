@@ -17,7 +17,6 @@ class TestProcessor implements HtmlProcessor {
 	/* eslint-disable-next-line
 		@typescript-eslint/require-await,
 		@typescript-eslint/no-unused-vars,
-		no-unused-vars
 	*/
 	async process(html: string): Promise<HtmlProcessorOutput> {
 		return undefined as any; // eslint-disable-line @typescript-eslint/no-unsafe-return

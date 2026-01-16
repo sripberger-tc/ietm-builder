@@ -1,4 +1,4 @@
-import Handlebars from "handlebars"; // eslint-disable-line @typescript-eslint/naming-convention
+import Handlebars from "handlebars";
 
 
 export class TemplateEnvironment<TContext = unknown> {

@@ -1,5 +1,5 @@
 import {expect} from "chai";
-import Handlebars from "handlebars"; // eslint-disable-line @typescript-eslint/naming-convention
+import Handlebars from "handlebars";
 import sinon, {SinonStub} from "sinon";
 
 import {TemplateEnvironment} from "./template-environment.js";

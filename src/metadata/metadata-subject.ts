@@ -1,4 +1,4 @@
-import VError from "verror"; // eslint-disable-line @typescript-eslint/naming-convention
+import VError from "verror";
 
 import {MetadataFileList} from "./metadata-file-list.js";
 import {MetadataSource} from "./metadata-source.js";

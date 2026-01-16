@@ -1,4 +1,4 @@
-import VError from "verror"; // eslint-disable-line @typescript-eslint/naming-convention
+import VError from "verror";
 
 import {JsonParser} from "./parsers/json-parser.js";
 import {Json5Parser} from "./parsers/json5-parser.js";

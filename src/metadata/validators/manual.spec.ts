@@ -18,7 +18,7 @@ describe("metadata-validators/ietm", () => {
 			// No need to call the actual validate method.
 			sinon.stub(manualMetadataValidator, "validate");
 
-			// eslint-disable-next-line no-unused-vars, @typescript-eslint/no-unused-vars
+			// eslint-disable-next-line @typescript-eslint/no-unused-vars
 			const result: ManualMetadata = manualMetadataValidator.validate({});
 		});
 	});

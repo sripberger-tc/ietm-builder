@@ -1,6 +1,6 @@
 import {expect} from "chai";
 import sinon, {SinonStub} from "sinon";
-import VError from "verror"; // eslint-disable-line @typescript-eslint/naming-convention
+import VError from "verror";
 
 import {MetadataParser, Parser} from "./metadata-parser.js";
 import {JsonParser} from "./parsers/json-parser.js";

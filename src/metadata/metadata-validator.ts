@@ -1,9 +1,9 @@
 import {ValidateFunction, Ajv as RealAjv} from "ajv";
 import {JSONSchema} from "json-schema-to-ts";
-import VError from "verror"; // eslint-disable-line @typescript-eslint/naming-convention
+import VError from "verror";
 
 
-let Ajv = RealAjv; // eslint-disable-line @typescript-eslint/naming-convention
+let Ajv = RealAjv;
 
 export class MetadataValidator<T = unknown> {
 	schema: JSONSchema;
@@ -34,11 +34,9 @@ export class MetadataValidator<T = unknown> {
 }
 
 export const ajvWrapper = {
-	// eslint-disable-next-line @typescript-eslint/naming-convention
 	get Ajv() {
 		return Ajv;
 	},
-	// eslint-disable-next-line @typescript-eslint/naming-convention
 	set Ajv(value) {
 		Ajv = value;
 	},

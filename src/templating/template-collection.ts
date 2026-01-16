@@ -14,7 +14,6 @@ export class TemplateCollection {
 
 		const collection = new TemplateCollection();
 		templateNames.forEach((name, index) => {
-			// eslint-disable-next-line no-underscore-dangle
 			collection._templates[name] = templates[index];
 		});
 
